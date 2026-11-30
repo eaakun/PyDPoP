@@ -1,4 +1,4 @@
-# Sixty-Three Token Thefts, One Missing Control — series index
+# Sixty-Four Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -502,6 +502,12 @@ next theft a non-event.
     and helping admins included — and act as them until expiry
     (MEDIUM 6.1, fixed in 2.39.1 and four support lines). The
     stolen-session-token replay shape, previously #5, #7, #10, #56.
+64. [Sixty-Four Token Thefts, One Missing Control](hardcoded-jwt-default-keys-batch-dpop-analysis.md)
+    — Eight hardcoded-JWT-signing-key CVEs, all HIGH 7.3 (CNA),
+    published across 2026-11-28/29 from one reporter's July batch:
+    EvalAI, SonicJS, sponge, shopizer, gpmall, aurora (HS256) plus
+    Spring-Cloud-Platform (RS256) and Marmotedu iam — the forgery
+    family's twenty-first occurrence, and its first batch outing.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
