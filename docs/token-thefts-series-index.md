@@ -1,4 +1,4 @@
-# Sixty-Four Token Thefts, One Missing Control — series index
+# Sixty-Five Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -508,6 +508,14 @@ next theft a non-event.
     EvalAI, SonicJS, sponge, shopizer, gpmall, aurora (HS256) plus
     Spring-Cloud-Platform (RS256) and Marmotedu iam — the forgery
     family's twenty-first occurrence, and its first batch outing.
+65. [Sixty-Five Token Thefts, One Missing Control](mendix-oidc-introspection-jti-forgery-dpop-analysis.md)
+    — Mendix OIDC Provider's introspection endpoint matched the
+    `jti` and never verified the signature, so an unauthenticated
+    attacker with one active token's `jti` self-signs any JWT into
+    a victim's session — CVE-2026-124981 (HIGH 8.7 / CVSS 4.0 9.4,
+    CWE-347, Siemens SSA-545865), fixed in V4.3.0 / V6.0.0. The
+    forgery family's twenty-second occurrence, and a new variant:
+    the verifier checked the wrong thing.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
