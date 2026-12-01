@@ -1,4 +1,4 @@
-# Sixty-Five Token Thefts, One Missing Control — series index
+# Sixty-Seven Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -516,6 +516,24 @@ next theft a non-event.
     CWE-347, Siemens SSA-545865), fixed in V4.3.0 / V6.0.0. The
     forgery family's twenty-second occurrence, and a new variant:
     the verifier checked the wrong thing.
+66. [Sixty-Six Token Thefts, One Missing Control](hcl-enclave-jwt-verification-bypass-dpop-analysis.md)
+    — Two verifiers that verified nothing, published the same day:
+    HCL Hive Telco Observability accepted `alg: none` JWTs
+    (CVE-2026-56476, HIGH 7.5, KB0135558) and Enclave OS Mini's
+    `verify_oidc_token` decoded OIDC payloads without ever checking
+    the signature (CVE-2026-137018, CRITICAL 9.8,
+    GHSA-322v-xwfj-63cm), letting a self-minted token forge any
+    `sub`/`roles` and export vault key material — fixed in base
+    v0.25.0 / vault v0.33.0. The forgery family's twenty-third
+    occurrence.
+67. [Sixty-Seven Token Thefts, One Missing Control](fortra-eft-predictable-session-token-dpop-analysis.md)
+    — Fortra's Globalscape EFT generated web session tokens from a
+    predictable PRNG, so an authenticated attacker could recover
+    the generator state and predict another user's live session
+    token (CVE-2026-126783, MEDIUM 6.8, CWE-338, FI-2026-020; the
+    advisory names no affected or fixed version). The forgery
+    family's twenty-fourth occurrence, and its fourth
+    predictable-session specimen.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
