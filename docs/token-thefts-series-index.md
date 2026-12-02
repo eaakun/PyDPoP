@@ -1,4 +1,4 @@
-# Sixty-Seven Token Thefts, One Missing Control — series index
+# Sixty-Eight Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -534,6 +534,15 @@ next theft a non-event.
     advisory names no affected or fixed version). The forgery
     family's twenty-fourth occurrence, and its fourth
     predictable-session specimen.
+68. [Sixty-Eight Token Thefts, One Missing Control](hermes-agent-dashboard-session-token-theft-dpop-analysis.md)
+    — NousResearch's Hermes Agent trusted any page on another
+    localhost port for CORS and WebSockets, so attacker content
+    could read the dashboard session token from `GET /` and spend
+    it on `/api/ws` — `shell.exec` and file reads included
+    (CVE-2026-140425, HIGH 7.3 / 7.0, CWE-1385, fixed in 0.22.7).
+    The stolen-session-token replay shape, closest kin to Cloud
+    Shell #14 — and the case where the origin boundary is exactly
+    what makes sender binding hold.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
