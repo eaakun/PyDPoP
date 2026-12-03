@@ -16,3 +16,22 @@ jobs:
       - run: pip install -e .
       - run: pip install pytest
       - run: python -m pytest -q
+
+  gateway:
+    # PQC-MCP Gateway (Phase 0 slice): separate distribution, Python >= 3.11.
+    # NOTE: the gateway is installed with --no-deps after its runtime deps
+    # are installed explicitly. A plain `pip install -e ./gateway` would
+    # resolve `pydpop>=0.2.2` from PyPI and silently REPLACE the editable
+    # local library install with the published wheel — the gateway job
+    # would then test against PyPI pydpop instead of this branch.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: pip install starlette httpx uvicorn
+      - run: pip install -e ./gateway --no-deps
+      - run: pip install pytest
+      - run: python -m pytest -q gateway/tests

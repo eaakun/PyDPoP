@@ -1,0 +1,24 @@
+# pydpop-gateway example config. Copy to gateway.toml and edit.
+# Switching default_alg + restarting switches issuance with zero code changes.
+[server]
+host = "127.0.0.1"
+port = 8471
+
+[upstream]
+# The MCP server the gateway forwards verified calls to (Streamable HTTP).
+url = "http://127.0.0.1:8472/mcp"
+
+[issuer]
+issuer = "https://gateway.local"
+keys_file = "issuer-keys.json"
+# Hybrid by default: ML-DSA-44-ES256 proofs fit the 8 KB header cap.
+# ES256 is P-256; the Dec 3 2026 NSA checklist puts non-P-384/P-521
+# curves under watch, so the gateway never defaults to ES256-only.
+default_alg = "ML-DSA-44-ES256"
+allowed_algs = ["ES256", "ML-DSA-44-ES256", "ML-DSA-65-ES256"]
+require_pqc = false
+token_ttl_seconds = 3600
+
+[storage]
+replay_db = "replay.sqlite3"
+audit_log = "audit.jsonl"

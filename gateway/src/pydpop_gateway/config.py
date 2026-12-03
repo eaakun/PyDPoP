@@ -1,0 +1,106 @@
+"""Gateway configuration (TOML).
+
+Changing ``default_alg`` in this file and restarting switches token
+issuance (and, via ``allowed_algs``, proof verification) with zero code
+changes — that config-only switch is the gateway's north-star metric.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import tomllib
+
+from .registry import DEFAULT_ALG, SUPPORTED_ALGS, AlgRegistry
+
+DEFAULT_PORT = 8471
+
+
+@dataclass(frozen=True)
+class GatewayConfig:
+    host: str = "127.0.0.1"
+    port: int = DEFAULT_PORT
+    upstream_url: str = "http://127.0.0.1:8472/mcp"
+    issuer: str = "https://gateway.local"
+    issuer_keys_file: str = "issuer-keys.json"
+    default_alg: str = DEFAULT_ALG
+    allowed_algs: tuple[str, ...] = SUPPORTED_ALGS
+    require_pqc: bool = False
+    token_ttl_seconds: int = 3600
+    replay_db: str = "replay.sqlite3"
+    audit_log: str = "audit.jsonl"
+
+    def registry(self) -> AlgRegistry:
+        return AlgRegistry(
+            default_alg=self.default_alg,
+            allowed_algs=self.allowed_algs,
+            require_pqc=self.require_pqc,
+        )
+
+
+def load_config(path: str) -> GatewayConfig:
+    """Load and validate a TOML config file."""
+    with open(path, "rb") as fh:
+        raw = tomllib.load(fh)
+    server = raw.get("server", {})
+    upstream = raw.get("upstream", {})
+    issuer = raw.get("issuer", {})
+    storage = raw.get("storage", {})
+
+    allowed = tuple(issuer.get("allowed_algs", list(SUPPORTED_ALGS)))
+    cfg = GatewayConfig(
+        host=server.get("host", "127.0.0.1"),
+        port=server.get("port", DEFAULT_PORT),
+        upstream_url=upstream.get("url", "http://127.0.0.1:8472/mcp"),
+        issuer=issuer.get("issuer", "https://gateway.local"),
+        issuer_keys_file=issuer.get(
+            "keys_file", "issuer-keys.json"
+        ),
+        default_alg=issuer.get("default_alg", DEFAULT_ALG),
+        allowed_algs=allowed,
+        require_pqc=issuer.get("require_pqc", False),
+        token_ttl_seconds=issuer.get("token_ttl_seconds", 3600),
+        replay_db=storage.get("replay_db", "replay.sqlite3"),
+        audit_log=storage.get("audit_log", "audit.jsonl"),
+    )
+    _validate(cfg)
+    return cfg
+
+
+def _validate(cfg: GatewayConfig) -> None:
+    if not 1 <= cfg.port <= 65535:
+        raise ValueError(f"port out of range: {cfg.port}")
+    if cfg.token_ttl_seconds <= 0:
+        raise ValueError("token_ttl_seconds must be positive")
+    if not cfg.upstream_url.startswith(("http://", "https://")):
+        raise ValueError(f"upstream url must be http(s): {cfg.upstream_url!r}")
+    # AlgRegistry.__init__ validates the algorithm policy itself.
+    cfg.registry()
+
+
+EXAMPLE_CONFIG = """\
+# pydpop-gateway example config. Copy to gateway.toml and edit.
+# Switching default_alg + restarting switches issuance with zero code changes.
+[server]
+host = "127.0.0.1"
+port = 8471
+
+[upstream]
+# The MCP server the gateway forwards verified calls to (Streamable HTTP).
+url = "http://127.0.0.1:8472/mcp"
+
+[issuer]
+issuer = "https://gateway.local"
+keys_file = "issuer-keys.json"
+# Hybrid by default: ML-DSA-44-ES256 proofs fit the 8 KB header cap.
+# ES256 is P-256; the Dec 3 2026 NSA checklist puts non-P-384/P-521
+# curves under watch, so the gateway never defaults to ES256-only.
+default_alg = "ML-DSA-44-ES256"
+allowed_algs = ["ES256", "ML-DSA-44-ES256", "ML-DSA-65-ES256"]
+require_pqc = false
+token_ttl_seconds = 3600
+
+[storage]
+replay_db = "replay.sqlite3"
+audit_log = "audit.jsonl"
+"""
