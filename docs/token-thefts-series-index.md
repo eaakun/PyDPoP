@@ -1,4 +1,4 @@
-# Sixty-Eight Token Thefts, One Missing Control — series index
+# Seventy-Two Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -543,6 +543,42 @@ next theft a non-event.
     The stolen-session-token replay shape, closest kin to Cloud
     Shell #14 — and the case where the origin boundary is exactly
     what makes sender binding hold.
+69. [Sixty-Nine Token Thefts, One Missing Control](filestash-mcp-oauth-session-token-theft-dpop-analysis.md)
+    — Filestash's MCP OAuth flow never validated `redirect_uri`,
+    so a crafted `/mcp/authorize` link let an attacker capture
+    the authorization code and exchange it at `/mcp/token` for
+    the victim's session token (CVE-2026-142275, HIGH 8.1,
+    CWE-601, fixed in commit `a634722`). The
+    stolen-session-token replay shape, seventh outing — and the
+    first time the theft arrives through the MCP authorization
+    flow itself.
+70. [Seventy Token Thefts, One Missing Control](zoraxy-zorxauth-sso-session-code-theft-dpop-analysis.md)
+    — Zoraxy's ZorxAuth SSO gateway took an unvalidated
+    `redirect` parameter, so a gateway link could leak a
+    logged-in victim's one-time session code to an
+    attacker-controlled host for redemption and session hijack
+    (CVE-2026-142296, HIGH 8.1 / 8.6, CWE-601; no fixed version
+    named, latest release still v3.3.5). The
+    stolen-session-credential replay shape, eighth outing —
+    the leaked artifact is the session credential itself, not
+    an OAuth code, so the Umbraco #117553 filter does not apply.
+71. [Seventy-One Token Thefts, One Missing Control](kiali-tracing-serviceaccount-token-disclosure-dpop-analysis.md)
+    — Kiali's `/api/tracing/check` sent its own ServiceAccount
+    token — cluster-wide permissions included — to any
+    caller-supplied destination URL, and returned the real
+    tracing credential for the literal placeholder
+    (CVE-2026-136612, HIGH 8.8, fixed in Kiali 2.17.17 /
+    RHSA-2026:107028). The token-misdelivery family, eleventh
+    outing.
+72. [Seventy-Two Token Thefts, One Missing Control](superagent-redirect-credential-leak-dpop-analysis.md)
+    — Superagent's `_redirect` forwarded `Authorization`,
+    `Cookie`, and `Proxy-Authorization` to a different origin
+    on redirect, so an attacker-controlled server in a redirect
+    chain could capture bearer tokens (CVE-2026-142211,
+    MEDIUM 5.9; no fixed version, latest npm still 10.4.2).
+    The token-misdelivery family, twelfth outing — the textbook
+    case, and one of a four-library redirect-credential cluster
+    with axios, follow-redirects, and HTTP::Tiny.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
