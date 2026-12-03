@@ -1,4 +1,4 @@
-# Seventy-Two Token Thefts, One Missing Control — series index
+# Seventy-Three Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -579,6 +579,16 @@ next theft a non-event.
     The token-misdelivery family, twelfth outing — the textbook
     case, and one of a four-library redirect-credential cluster
     with axios, follow-redirects, and HTTP::Tiny.
+73. [Seventy-Three Token Thefts, One Missing Control](axios-redirect-credential-leak-dpop-analysis.md)
+    — Axios's Node.js HTTP adapter forwarded caller-supplied
+    `Authorization` and `Cookie` headers to attacker-controlled
+    subdomains on redirect, because follow-redirects treats a
+    subdomain as credential-safe (GHSA-96x6-9jq2-jqcp, HIGH 8.2,
+    published 2026-11-28, fixed in 0.35.0 / 1.21.0; no CVE assigned
+    yet). The token-misdelivery family, thirteenth outing — the
+    second series entry from the four-library redirect-credential
+    cluster #72 named, and its sharpest specimen: the boundary was
+    drawn at a hostname suffix, on purpose, in writing, and tested.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
