@@ -1,4 +1,4 @@
-# Seventy-Three Token Thefts, One Missing Control — series index
+# Seventy-Five Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -589,6 +589,24 @@ next theft a non-event.
     second series entry from the four-library redirect-credential
     cluster #72 named, and its sharpest specimen: the boundary was
     drawn at a hostname suffix, on purpose, in writing, and tested.
+74. [Seventy-Four Token Thefts, One Missing Control](salt-eauth-token-enumeration-dpop-analysis.md)
+    — Salt's eauth token directory was world-listable and each
+    token file was named with the bearer token value, so any local
+    user on the master could enumerate live tokens and authenticate
+    as their owners; a sibling cache-runner flaw let an authenticated
+    user read or forge eauth token data (CVE-2026-47798 and
+    CVE-2026-47805, both HIGH 8.8, fixed in 3006.31 / 3007.18 /
+    3008.6). The stored-token replay family in its purest form —
+    the filename is the credential — and the forgery family's
+    twenty-fifth outing.
+75. [Seventy-Five Token Thefts, One Missing Control](ibm-concert-token-signature-verification-dpop-analysis.md)
+    — IBM Concert 1.0 through 3.0.1.1 did not properly verify token
+    signatures, so a remote, unauthenticated attacker could bypass
+    security restrictions with a forged token (CVE-2026-119356,
+    CRITICAL 9.1, CWE-345; no fixed version confirmed as of
+    2026-12-03). The verifier-that-verifies-nothing family, fourth
+    member after Kafka, HCL, and Enclave — and the forgery family's
+    twenty-sixth outing.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
