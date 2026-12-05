@@ -1,4 +1,4 @@
-# Seventy-Five Token Thefts, One Missing Control — series index
+# Seventy-Seven Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -607,9 +607,27 @@ next theft a non-event.
     2026-12-03). The verifier-that-verifies-nothing family, fourth
     member after Kafka, HCL, and Enclave — and the forgery family's
     twenty-sixth outing.
+76. [Seventy-Six Token Thefts, One Missing Control](axios-oras-token-misdelivery-dpop-analysis.md)
+    — Axios's `combineURLs()` let a backslash- or tab-prefixed path
+    redirect a browser request to an attacker-chosen host carrying
+    the app's default bearer headers (CVE-2026-144616, MEDIUM 5.3,
+    fixed 0.36.0 / 1.22.0), and ORAS .NET's auth client followed a
+    server-supplied `realm` URL and posted refresh tokens and
+    passwords to it (CVE-2026-77461, MEDIUM 6.5, GHSA-vm4m-r64f-3qvx,
+    fixed 0.6.0). The token-misdelivery family, fourteenth and
+    fifteenth outings — the client itself hands the token over.
+77. [Seventy-Seven Token Thefts, One Missing Control](dotcms-api-token-disclosure-dpop-analysis.md)
+    — dotCMS's API-token endpoint let any authenticated back-end
+    user with Users-tool access retrieve any other user's working
+    API-token JWT — including administrators' — and act with that
+    account's full rights (CVE-2026-126098, HIGH 8.7, fixed
+    26.11.02-01, endpoint removed). The stored-token replay family:
+    the token is live, the check is missing, and the string is the
+    identity.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
 [pydpop](https://github.com/eaakun/PyDPoP) (`pip install pydpop`) — pure-RFC 9449 DPoP
 for Python, with post-quantum hybrid proofs, seven framework integrations, and
 [Keycloak-verified interop](interop-keycloak.md).
+
