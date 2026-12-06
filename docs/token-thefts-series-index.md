@@ -1,4 +1,4 @@
-# Seventy-Seven Token Thefts, One Missing Control — series index
+# Seventy-Eight Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -624,6 +624,18 @@ next theft a non-event.
     26.11.02-01, endpoint removed). The stored-token replay family:
     the token is live, the check is missing, and the string is the
     identity.
+78. [Seventy-Eight Token Thefts, One Missing Control](wukongim-default-jwt-secret-forgery-dpop-analysis.md)
+    — WuKongIM's manager server, bound to 0.0.0.0:5300 by default,
+    verified any HS256 token signed with the public default secret
+    `secret_wukongim` and accepted any non-empty `username`, so an
+    unauthenticated attacker could forge a token offline and read
+    any user's messages, enumerate every connection, and kick users
+    off the cluster (CVE-2026-145558, HIGH 8.6, affected
+    2.0.8-20241129 through 2.2.5-20260422; upstream PR #1167 warns
+    on known defaults in v3, no fixed release named yet). The
+    forgery family, twenty-seventh outing — and the purest form of
+    "the string is the identity": the identity itself is minted
+    offline.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
