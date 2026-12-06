@@ -65,6 +65,8 @@ def make_gateway(tmp_path):
         default_alg: str = "ML-DSA-44-ES256",
         require_pqc: bool = False,
         allowed_algs: tuple[str, ...] = ALL_ALGS,
+        clients: tuple = (),
+        resource: str | None = None,
     ):
         keys_file = tmp_path / "issuer-keys.json"
         IssuerKeys.generate(allowed_algs).save(str(keys_file))
@@ -76,6 +78,8 @@ def make_gateway(tmp_path):
             require_pqc=require_pqc,
             replay_db=str(tmp_path / "replay.sqlite3"),
             audit_log=str(tmp_path / "audit.jsonl"),
+            resource=resource,
+            clients=clients,
         )
         seen: list = []
         transport = httpx.ASGITransport(app=fake_upstream_app(seen))

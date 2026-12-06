@@ -1,4 +1,4 @@
-# pydpop-gateway (v0.1 slice)
+# pydpop-gateway (v0.1 slice + M2 OAuth 2.1)
 
 Crypto-agile MCP authorization gateway — Phase 0 vertical slice of the
 PQC-MCP Gateway (see `../goals/pypop-dpop-library-launch/files/
@@ -20,6 +20,22 @@ binding, replay cache — then forwards and audit-logs.
   request itself; the token's `cnf.jkt` is that proof key's thumbprint.
   Production issuance (OAuth 2.1 + PKCE code flow) is milestone M2 —
   this endpoint is dev-only.
+- **M2 — OAuth 2.1 + PKCE + RFC 8707 + server nonce:** `GET /authorize`
+  (registered client, exact redirect-URI match, PKCE-S256 mandatory,
+  optional `resource`, DPoP proof binds the code to a key) →
+  `POST /token` code exchange (single-use code, consumed before any
+  other check; verifier, redirect URI, resource and `cnf.jkt` all
+  re-checked; issued token carries `aud` = the resource) →
+  `POST /mcp` enforces `aud` against the gateway's resource
+  (aud-less v0.1 tokens still verify). Server nonces: a proof carrying
+  an unknown/expired nonce fails 401 `nonce_mismatch` + a fresh *stored*
+  `DPoP-Nonce`; retrying with it verifies — and a failed proof never
+  burns its `jti`. `GET /.well-known/oauth-authorization-server`
+  advertises the authorize endpoint and `S256`. Full flow test:
+  `gateway/tests/test_oauth_m2.py` (12 tests). Identity is still
+  dev-grade: `sub` is caller-supplied, no user login — do not expose
+  as a public authorization server without adding real authentication
+  in front of `/authorize`.
 - **`POST /mcp`:** Streamable HTTP proxy. Requires `Authorization: DPoP
   <token>` + `DPoP: <proof>`; verifies token signature + expiry +
   `cnf.jkt` match, then the proof (htm/htu/jti/iat/ath, fixed order),
@@ -60,9 +76,10 @@ proof = generate_proof(private_key=key, htm="POST", htu="http://127.0.0.1:8471/t
 
 - Issuer keys live in `issuer-keys.json` (0600), never in the repo.
 - The audit log never contains tokens (only a 16-hex-char fingerprint).
-- `/token` is dev-only issuance: it mints a token for whoever proves
-  possession of a key. M2 replaces it with the OAuth 2.1 + PKCE code
-  flow; do not expose v0.1 `/token` as a public issuer.
+- `/token` without `grant_type` is dev-only issuance: it mints a token
+  for whoever proves possession of a key. M2 adds the OAuth 2.1 + PKCE
+  code flow beside it; do not expose either as a public issuer without
+  real user authentication in front of `/authorize`.
 - ES256 is P-256. The Dec 3 2026 NSA checklist puts non-P-384/P-521
   curves under watch (unconfirmed inference that P-256 may be weaker);
   the gateway never defaults to ES256-only — hybrid default plus

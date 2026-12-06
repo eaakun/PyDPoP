@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pydpop-gateway"
-version = "0.1.0"
+version = "0.2.0"
 description = "PQC-MCP Gateway: crypto-agile MCP authorization gateway (DPoP token binding, hybrid ML-DSA proofs)"
 readme = "README.md"
 license = { text = "MIT" }

@@ -18,6 +18,12 @@ default_alg = "ML-DSA-44-ES256"
 allowed_algs = ["ES256", "ML-DSA-44-ES256", "ML-DSA-65-ES256"]
 require_pqc = false
 token_ttl_seconds = 3600
+# RFC 8707 resource identifier tokens are bound to. Unset = upstream URL.
+# resource = "https://mcp.example.local"
+
+# M2 OAuth clients for the authorization-code flow (exact redirect match).
+# [clients.dev-client]
+# redirect_uris = ["http://127.0.0.1:8473/callback"]
 
 [storage]
 replay_db = "replay.sqlite3"

@@ -114,9 +114,7 @@ def verify_jwt_signature(token: str, public_jwk: dict) -> dict:
         if alg in COMPOSITE_ALGS:
             variant, pub_raw = composite_key_from_jwk(public_jwk)
             if variant != alg:
-                raise TokenError(
-                    "wrong_key", "issuer key alg does not match token alg"
-                )
+                raise TokenError("wrong_key", "issuer key alg does not match token alg")
             composite_verify(variant, pub_raw, signing_input, signature)
         else:
             pub = public_key_from_jwk(public_jwk)
@@ -153,7 +151,9 @@ class IssuerKeys:
         keys = {}
         for alg, jwk in raw.items():
             if alg not in SUPPORTED_ALGS:
-                raise TokenError("bad_issuer_keys", f"unknown alg in keys file: {alg!r}")
+                raise TokenError(
+                    "bad_issuer_keys", f"unknown alg in keys file: {alg!r}"
+                )
             keys[alg] = private_key_from_jwk(jwk)
         return cls(keys)
 
@@ -193,8 +193,13 @@ def mint_token(
     issuer: str,
     ttl_seconds: int = 3600,
     now: int | None = None,
+    aud: tuple[str, ...] | None = None,
 ) -> str:
-    """Mint a DPoP-bound access token signed with the issuer key for ``alg``."""
+    """Mint a DPoP-bound access token signed with the issuer key for ``alg``.
+
+    ``aud`` is the RFC 8707 resource the token is bound to (M2 code
+    flow); ``None`` mints a v0.1-style token with no audience.
+    """
     if not issuer_keys.has(alg):
         raise TokenError("wrong_key", f"no issuer key for alg {alg!r}")
     if not sub or not isinstance(sub, str):
@@ -208,6 +213,8 @@ def mint_token(
         "exp": now + ttl_seconds,
         "cnf": {"jkt": cnf_jkt},
     }
+    if aud:
+        claims["aud"] = list(aud)
     return sign_jwt(issuer_keys.key(alg), alg, claims)
 
 
@@ -218,8 +225,14 @@ def verify_access_token(
     issuer: str | None = None,
     now: int | None = None,
     clock_skew: int = 60,
+    expected_aud: str | None = None,
 ) -> dict:
-    """Verify an access token; return its claims or raise :class:`TokenError`."""
+    """Verify an access token; return its claims or raise :class:`TokenError`.
+
+    ``expected_aud`` (M2, RFC 8707): when the token carries an ``aud``
+    claim, it must contain this resource; tokens without ``aud`` (the
+    v0.1 dev flow) are accepted unchanged for backward compatibility.
+    """
     now = now if now is not None else int(time.time())
     # Dispatch on the header alg before any crypto (no secret involved).
     try:
@@ -246,6 +259,11 @@ def verify_access_token(
         raise TokenError("missing_cnf", "token has no cnf.jkt binding")
     if not isinstance(claims.get("sub"), str) or not claims.get("sub"):
         raise TokenError("bad_sub", "token has no sub")
+    if expected_aud is not None and "aud" in claims:
+        aud = claims["aud"]
+        audiences = aud if isinstance(aud, list) else [aud]
+        if expected_aud not in audiences:
+            raise TokenError("audience_mismatch", "token aud does not match resource")
     return claims
 
 

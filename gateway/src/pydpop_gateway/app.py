@@ -1,33 +1,43 @@
-"""MCP authorization gateway (Phase 0 vertical slice).
+"""MCP authorization gateway (Phase 0 vertical slice + M2 OAuth 2.1).
 
 Routes:
 - ``GET /health`` — liveness.
 - ``GET /.well-known/oauth-authorization-server`` — RFC 9449 §8.2 metadata
-  (``dpop_signing_alg_values_supported``).
-- ``POST /token`` — dev/local issuance of a DPoP-bound access token. The
-  caller proves possession with a DPoP proof for this very request; the
-  issued token's ``cnf.jkt`` is that proof key's thumbprint. Production
-  issuance (OAuth 2.1 + PKCE code flow) is milestone M2 — this endpoint
-  is documented dev-only and must not be exposed as a public issuer.
+  (``dpop_signing_alg_values_supported``) plus the M2 authorization
+  endpoint and ``code_challenge_methods_supported: ["S256"]``.
+- ``GET /authorize`` — M2 OAuth 2.1 authorization endpoint. Registered
+  client only, exact redirect-URI match, PKCE-S256 mandatory, optional
+  RFC 8707 ``resource``. The request carries a DPoP proof for the
+  authorize URL; the issued code is bound to that proof key's
+  thumbprint and to the resource, and the exchange re-checks both.
+  Dev-only identity: ``sub`` is caller-supplied (see ``oauth.py``).
+- ``POST /token`` — two grants: the v0.1 dev issuance (JSON ``{"sub"}``
+  + DPoP proof, no ``grant_type``) and the M2 code exchange
+  (``grant_type=authorization_code``, form-encoded, PKCE verifier,
+  single-use code, DPoP proof bound to the code's ``cnf.jkt``).
 - ``POST /mcp`` — Streamable HTTP proxy. Requires ``Authorization: DPoP
   <token>`` + ``DPoP: <proof>``; verifies token, then proof, then the
   ``cnf`` binding, and only then consumes the proof ``jti`` (the commit
-  point — see below). Verified calls are forwarded to the upstream MCP
-  server; every call is audit-logged.
+  point — see below). A token carrying ``aud`` must name this gateway's
+  resource (RFC 8707); v0.1 tokens without ``aud`` still verify.
+  Verified calls are forwarded to the upstream MCP server; every call
+  is audit-logged.
 
 Verification order (the auditable contract from
 ``docs/python-dpop-profile.md`` §3): the proof is verified *without* the
-replay store first, the policy checks (allowed alg, ``cnf.jkt`` match)
-run next, and ``check_and_record`` is the LAST step. A proof that fails
-any earlier check never burns its ``jti`` — so an attacker who replays a
-stolen token with a tampered proof cannot deny the real client its ``jti``.
+replay store first, the policy checks (nonce when present, allowed alg,
+``cnf.jkt`` match) run next, and ``check_and_record`` is the LAST step.
+A proof that fails any earlier check never burns its ``jti`` — so an
+attacker who replays a stolen token with a tampered proof cannot deny
+the real client its ``jti``.
 
 Failure mapping (per ``SECURITY.md``): ``NONCE_MISMATCH`` → 401 + a
-fresh ``DPoP-Nonce``; every other proof failure → 400
+fresh *stored* ``DPoP-Nonce`` (M2: the nonce is issued from the SQLite
+store, so retrying with it verifies); every other proof failure → 400
 ``invalid_dpop_proof`` with the machine-readable reason; missing or bad
 access token → 401 ``invalid_token``; replay → 401 ``invalid_dpop_proof``
-(reason ``replay_detected``). v0.1 issues no server nonce, so a proof
-carrying a nonce is accepted as-is; nonce issuance arrives in M2.
+(reason ``replay_detected``). A proof carrying an unknown/expired nonce
+fails the same way; proofs without a nonce still verify (v0.1 compat).
 """
 
 from __future__ import annotations
@@ -36,11 +46,12 @@ import json
 import secrets
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from urllib.parse import parse_qs, urlencode
 
 import httpx
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import JSONResponse, Response
+from starlette.responses import JSONResponse, RedirectResponse, Response
 from starlette.routing import Route
 
 from pydpop import __version__ as _pydpop_version
@@ -49,6 +60,7 @@ from pydpop import verify_proof_result
 from . import __version__
 from .audit import AuditLog
 from .config import GatewayConfig
+from .oauth import OAuthStore, verify_pkce
 from .registry import AlgRegistry
 from .replay import SqliteReplayStore
 from .tokens import (
@@ -67,18 +79,20 @@ class GatewayState:
     registry: AlgRegistry
     issuer_keys: IssuerKeys
     replay: SqliteReplayStore
+    oauth: OAuthStore
     audit: AuditLog
     upstream: httpx.AsyncClient
 
 
-def _proof_failure_response(reason: str) -> JSONResponse:
+def _proof_failure_response(state: GatewayState, reason: str) -> JSONResponse:
     """Map a DPoP verification reason to (status, body[, headers])."""
     if reason == "nonce_mismatch":
-        # v0.1 issues no nonce; reachable only once M2 adds issuance.
+        # M2: the nonce in the header is a real stored nonce, so a
+        # client that retries with it passes the nonce policy check.
         return JSONResponse(
             {"error": "invalid_dpop_proof", "reason": reason},
             status_code=401,
-            headers={"DPoP-Nonce": secrets.token_urlsafe(24)},
+            headers={"DPoP-Nonce": state.oauth.issue_nonce()},
         )
     return JSONResponse(
         {"error": "invalid_dpop_proof", "reason": reason}, status_code=400
@@ -106,7 +120,18 @@ def _verify_proof(
     )
     if not result.valid:
         reason = result.reason or "bad_proof"
-        return None, _proof_failure_response(reason), reason
+        return None, _proof_failure_response(state, reason), reason
+    claims = result.claims or {}
+    # M2 nonce policy: a proof that carries a nonce must carry one this
+    # gateway issued and unexpired. Proofs without a nonce still verify
+    # (v0.1 compatibility). This runs before the jti commit point.
+    nonce = claims.get("nonce")
+    if nonce is not None and not state.oauth.valid_nonce(nonce):
+        return (
+            None,
+            _proof_failure_response(state, "nonce_mismatch"),
+            "nonce_mismatch",
+        )
     proof_alg = "ES256"
     jwk = result.jwk or {}
     if jwk.get("kty") == "AKP":
@@ -135,7 +160,7 @@ def _verify_proof(
     jti = claims.get("jti")
     iat = claims.get("iat")
     if not isinstance(jti, str) or not isinstance(iat, int):
-        return None, _proof_failure_response("missing_jti"), "missing_jti"
+        return None, _proof_failure_response(state, "missing_jti"), "missing_jti"
     if not state.replay.check_and_record(jti, iat):
         return (
             None,
@@ -170,30 +195,259 @@ async def _metadata(request: Request) -> JSONResponse:
     return JSONResponse(
         {
             "issuer": state.config.issuer,
+            "authorization_endpoint": f"{base}/authorize",
             "token_endpoint": f"{base}/token",
+            "code_challenge_methods_supported": ["S256"],
+            "grant_types_supported": ["authorization_code"],
+            "response_types_supported": ["code"],
             "dpop_signing_alg_values_supported": state.registry.advertised(),
             "require_pqc": state.registry.require_pqc,
         }
     )
 
 
-async def _token(request: Request) -> JSONResponse:
+def _authz_redirect(redirect_uri: str, params: dict[str, str]) -> RedirectResponse:
+    sep = "&" if "?" in redirect_uri else "?"
+    return RedirectResponse(f"{redirect_uri}{sep}{urlencode(params)}", status_code=302)
+
+
+async def _authorize(request: Request) -> Response:
+    """M2 OAuth 2.1 authorization endpoint (GET).
+
+    Validates client + redirect URI first (failures here return 400
+    JSON and never redirect — a bad redirect URI must not be followed).
+    Once the redirect URI is trusted, later failures redirect back
+    with ``error=...`` per OAuth 2.1; a nonce challenge returns the
+    401 JSON with a fresh stored ``DPoP-Nonce`` instead.
+    """
     state: GatewayState = request.app.state.gateway
+    q = request.query_params
+    client_id = q.get("client_id")
+    redirect_uri = q.get("redirect_uri")
+    client = state.config.client(client_id) if client_id else None
+    if client is None:
+        _audit(
+            state,
+            {"endpoint": "authorize", "decision": "denied", "reason": "invalid_client"},
+        )
+        return JSONResponse({"error": "invalid_client"}, status_code=400)
+    if not redirect_uri or not client.allows_redirect(redirect_uri):
+        _audit(
+            state,
+            {
+                "endpoint": "authorize",
+                "decision": "denied",
+                "reason": "invalid_redirect_uri",
+            },
+        )
+        return JSONResponse(
+            {"error": "invalid_request", "reason": "invalid_redirect_uri"},
+            status_code=400,
+        )
+    oauth_state = q.get("state")
+
+    def deny(error: str) -> RedirectResponse:
+        params = {"error": error}
+        if oauth_state:
+            params["state"] = oauth_state
+        _audit(
+            state,
+            {"endpoint": "authorize", "decision": "denied", "reason": error},
+        )
+        return _authz_redirect(redirect_uri, params)
+
+    if q.get("response_type") != "code":
+        return deny("unsupported_response_type")
+    challenge = q.get("code_challenge")
+    method = q.get("code_challenge_method")
+    if not challenge or method != "S256":
+        # OAuth 2.1: PKCE is mandatory; plain method does not exist here.
+        return deny("invalid_request")
+    resource = q.get("resource")
+    if resource is not None and "://" not in resource:
+        return deny("invalid_request")
+    sub = q.get("sub")
+    if not sub:
+        return deny("invalid_request")
     proof = request.headers.get("dpop")
     if not proof:
-        _audit(state, {"endpoint": "token", "decision": "denied", "reason": "missing_proof"})
+        return deny("invalid_dpop_proof")
+    htu = str(request.url).split("?")[0]
+    result, error, reason = _verify_proof(
+        state, proof=proof, htu=htu, access_token=None
+    )
+    if error is not None:
+        _audit(
+            state,
+            {"endpoint": "authorize", "decision": "denied", "reason": reason},
+        )
+        if reason == "nonce_mismatch":
+            return error  # 401 JSON with a fresh stored DPoP-Nonce
+        return deny("invalid_dpop_proof")
+    assert result is not None
+    code = secrets.token_urlsafe(32)
+    state.oauth.store_code(
+        code,
+        client_id=client.client_id,
+        redirect_uri=redirect_uri,
+        code_challenge=challenge,
+        code_challenge_method="S256",
+        resource=resource,
+        sub=sub,
+        cnf_jkt=result.jwk_thumbprint or "",
+    )
+    _audit(
+        state,
+        {
+            "endpoint": "authorize",
+            "decision": "issued",
+            "sub": sub,
+            "client_id": client.client_id,
+            "resource": resource,
+        },
+    )
+    params = {"code": code}
+    if oauth_state:
+        params["state"] = oauth_state
+    return _authz_redirect(redirect_uri, params)
+
+
+def _parse_token_params(request: Request, body: bytes) -> dict[str, str]:
+    """Parse a token request body: form-encoded or JSON, flat strings."""
+    ctype = request.headers.get("content-type", "")
+    if "application/x-www-form-urlencoded" in ctype:
+        return {k: v[0] for k, v in parse_qs(body.decode("utf-8")).items() if v}
+    try:
+        data = json.loads(body) if body else {}
+    except ValueError:
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, str)}
+
+
+async def _token(request: Request) -> JSONResponse:
+    state: GatewayState = request.app.state.gateway
+    body = await request.body()
+    params = _parse_token_params(request, body)
+    if params.get("grant_type") == "authorization_code":
+        return await _token_code_exchange(request, state, params)
+    if params.get("grant_type"):
+        return JSONResponse({"error": "unsupported_grant_type"}, status_code=400)
+    return await _token_dev_issuance(request, state, params)
+
+
+async def _token_code_exchange(
+    request: Request, state: GatewayState, params: dict[str, str]
+) -> JSONResponse:
+    """M2 code exchange: single-use code + PKCE + resource + DPoP binding."""
+    proof = request.headers.get("dpop")
+    if not proof:
+        _audit(
+            state,
+            {"endpoint": "token", "decision": "denied", "reason": "missing_proof"},
+        )
         return JSONResponse(
             {"error": "invalid_dpop_proof", "reason": "missing_proof"},
             status_code=401,
         )
-    try:
-        body = await request.json()
-    except ValueError:
+    code = params.get("code", "")
+    # Consume first: a failed exchange burns the code (no verifier
+    # brute-forcing against a live code). Unknown/expired/used codes
+    # all answer the same invalid_grant — no oracle.
+    record = state.oauth.consume_code(code)
+    if record is None:
+        _audit(
+            state, {"endpoint": "token", "decision": "denied", "reason": "invalid_code"}
+        )
         return JSONResponse(
-            {"error": "invalid_request", "reason": "malformed_json"},
+            {"error": "invalid_grant", "reason": "invalid_code"},
             status_code=400,
         )
-    sub = body.get("sub") if isinstance(body, dict) else None
+
+    def deny(reason: str) -> JSONResponse:
+        _audit(
+            state,
+            {"endpoint": "token", "decision": "denied", "reason": reason},
+        )
+        return JSONResponse(
+            {"error": "invalid_grant", "reason": reason}, status_code=400
+        )
+
+    if params.get("client_id") != record.client_id:
+        return deny("invalid_client")
+    if params.get("redirect_uri") != record.redirect_uri:
+        return deny("invalid_redirect_uri")
+    if not verify_pkce(
+        params.get("code_verifier", ""),
+        record.code_challenge,
+        record.code_challenge_method,
+    ):
+        return deny("invalid_pkce")
+    resource = params.get("resource")
+    if resource != record.resource:
+        return deny("invalid_resource")
+    # Proof check last among the cheap checks, but its jti commit is
+    # still guarded: _verify_proof compares cnf before committing.
+    result, error, reason = _verify_proof(
+        state,
+        proof=proof,
+        htu=str(request.url),
+        access_token=None,
+        expected_cnf_jkt=record.cnf_jkt,
+    )
+    if error is not None:
+        _audit(
+            state,
+            {"endpoint": "token", "decision": "denied", "reason": reason},
+        )
+        return error
+    assert result is not None
+    token = mint_token(
+        state.issuer_keys,
+        state.registry.negotiate(),
+        sub=record.sub,
+        cnf_jkt=record.cnf_jkt,
+        issuer=state.config.issuer,
+        ttl_seconds=state.config.token_ttl_seconds,
+        aud=(record.resource,) if record.resource else None,
+    )
+    _audit(
+        state,
+        {
+            "endpoint": "token",
+            "decision": "issued",
+            "grant": "authorization_code",
+            "sub": record.sub,
+            "resource": record.resource,
+            "token_alg": state.registry.negotiate(),
+            "token_fp": token_thumbprint(token),
+        },
+    )
+    return JSONResponse(
+        {
+            "access_token": token,
+            "token_type": "DPoP",
+            "expires_in": state.config.token_ttl_seconds,
+        }
+    )
+
+
+async def _token_dev_issuance(
+    request: Request, state: GatewayState, params: dict[str, str]
+) -> JSONResponse:
+    """v0.1 dev/local issuance: JSON {"sub"} + DPoP proof, unchanged."""
+    proof = request.headers.get("dpop")
+    if not proof:
+        _audit(
+            state,
+            {"endpoint": "token", "decision": "denied", "reason": "missing_proof"},
+        )
+        return JSONResponse(
+            {"error": "invalid_dpop_proof", "reason": "missing_proof"},
+            status_code=401,
+        )
+    sub = params.get("sub")
     if not isinstance(sub, str) or not sub:
         return JSONResponse(
             {"error": "invalid_request", "reason": "missing_sub"},
@@ -246,13 +500,17 @@ async def _mcp(request: Request) -> Response:
     auth = request.headers.get("authorization", "")
     scheme, _, token = auth.partition(" ")
     if scheme.lower() != "dpop" or not token:
-        _audit(state, {"endpoint": "mcp", "decision": "denied", "reason": "missing_token"})
+        _audit(
+            state, {"endpoint": "mcp", "decision": "denied", "reason": "missing_token"}
+        )
         return JSONResponse(
             {"error": "invalid_token", "reason": "missing_token"}, status_code=401
         )
     proof = request.headers.get("dpop")
     if not proof:
-        _audit(state, {"endpoint": "mcp", "decision": "denied", "reason": "missing_proof"})
+        _audit(
+            state, {"endpoint": "mcp", "decision": "denied", "reason": "missing_proof"}
+        )
         return JSONResponse(
             {"error": "invalid_dpop_proof", "reason": "missing_proof"},
             status_code=401,
@@ -283,11 +541,16 @@ async def _mcp(request: Request) -> Response:
                 "token_fp": token_thumbprint(token),
             },
         )
-        return JSONResponse({"error": "invalid_token", "reason": reason}, status_code=status)
+        return JSONResponse(
+            {"error": "invalid_token", "reason": reason}, status_code=status
+        )
 
     try:
         claims = verify_access_token(
-            token, state.issuer_keys, issuer=state.config.issuer
+            token,
+            state.issuer_keys,
+            issuer=state.config.issuer,
+            expected_aud=state.config.effective_resource,
         )
     except TokenError as exc:
         return deny(exc.reason)
@@ -352,9 +615,7 @@ async def _mcp(request: Request) -> Response:
     return Response(
         content=upstream.content,
         status_code=upstream.status_code,
-        media_type=upstream.headers.get(
-            "content-type", "application/json"
-        ),
+        media_type=upstream.headers.get("content-type", "application/json"),
     )
 
 
@@ -373,6 +634,7 @@ def create_app(
             "run `pydpop-gateway init` first"
         )
     replay = SqliteReplayStore(config.replay_db)
+    oauth = OAuthStore(config.replay_db)
     audit = AuditLog(config.audit_log)
     # No base_url: the gateway always posts to the full configured upstream
     # URL (httpx merges an empty relative path to "<path>/", which would
@@ -390,6 +652,7 @@ def create_app(
         registry=registry,
         issuer_keys=issuer_keys,
         replay=replay,
+        oauth=oauth,
         audit=audit,
         upstream=upstream,
     )
@@ -399,6 +662,7 @@ def create_app(
         yield
         await upstream.aclose()
         replay.close()
+        oauth.close()
 
     app = Starlette(
         routes=[
@@ -408,6 +672,7 @@ def create_app(
                 _metadata,
                 methods=["GET"],
             ),
+            Route("/authorize", _authorize, methods=["GET"]),
             Route("/token", _token, methods=["POST"]),
             Route("/mcp", _mcp, methods=["POST"]),
         ],
