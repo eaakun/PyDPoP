@@ -36,6 +36,18 @@ binding, replay cache — then forwards and audit-logs.
   dev-grade: `sub` is caller-supplied, no user login — do not expose
   as a public authorization server without adding real authentication
   in front of `/authorize`.
+- **Discovery (experimental MCP DPoP profile):**
+  `GET /.well-known/oauth-protected-resource` (RFC 9728) advertises
+  the gateway resource (configured `resource`, else its own `/mcp`
+  URL — never the internal upstream address), the authorization
+  server, `dpop_signing_alg_values_supported` (identical to the AS
+  metadata list), and `dpop_bound_access_tokens_required: true`.
+  Every `/mcp` authentication failure answers 401 with a
+  `WWW-Authenticate: DPoP` challenge carrying the body's `error`,
+  the advertised `algs`, and `resource_metadata` pointing at the PRM
+  document (RFC 9449 §7.1); Bearer presentation of a bound token is
+  rejected as a downgrade. Tests:
+  `gateway/tests/test_discovery_challenge.py`.
 - **`POST /mcp`:** Streamable HTTP proxy. Requires `Authorization: DPoP
   <token>` + `DPoP: <proof>`; verifies token signature + expiry +
   `cnf.jkt` match, then the proof (htm/htu/jti/iat/ath, fixed order),
@@ -45,9 +57,11 @@ binding, replay cache — then forwards and audit-logs.
 - **Audit log:** append-only JSONL with a SHA-256 hash chain;
   `pydpop-gateway verify-audit --log audit.jsonl` checks it.
 - **Failure mapping:** `NONCE_MISMATCH` → 401 + fresh `DPoP-Nonce`;
-  other proof failures → 400 `invalid_dpop_proof` with the
-  machine-readable reason; bad/missing token → 401 `invalid_token`;
-  replay → 401. v0.1 issues no server nonce.
+  on `/token` and `/authorize` other proof failures → 400
+  `invalid_dpop_proof` with the machine-readable reason; on `/mcp`
+  every authentication failure (bad/missing token, Bearer downgrade,
+  bad/missing proof, replay) → 401 with a `WWW-Authenticate: DPoP`
+  challenge. v0.1 issues no server nonce.
 
 ## Quickstart
 

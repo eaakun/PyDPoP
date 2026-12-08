@@ -5,6 +5,11 @@ Routes:
 - ``GET /.well-known/oauth-authorization-server`` — RFC 9449 §8.2 metadata
   (``dpop_signing_alg_values_supported``) plus the M2 authorization
   endpoint and ``code_challenge_methods_supported: ["S256"]``.
+- ``GET /.well-known/oauth-protected-resource`` — RFC 9728 protected
+  resource metadata for client discovery, including the experimental
+  MCP DPoP profile fields ``dpop_signing_alg_values_supported`` (the
+  same list as the AS metadata) and
+  ``dpop_bound_access_tokens_required: true``.
 - ``GET /authorize`` — M2 OAuth 2.1 authorization endpoint. Registered
   client only, exact redirect-URI match, PKCE-S256 mandatory, optional
   RFC 8707 ``resource``. The request carries a DPoP proof for the
@@ -33,10 +38,15 @@ the real client its ``jti``.
 
 Failure mapping (per ``SECURITY.md``): ``NONCE_MISMATCH`` → 401 + a
 fresh *stored* ``DPoP-Nonce`` (M2: the nonce is issued from the SQLite
-store, so retrying with it verifies); every other proof failure → 400
-``invalid_dpop_proof`` with the machine-readable reason; missing or bad
-access token → 401 ``invalid_token``; replay → 401 ``invalid_dpop_proof``
-(reason ``replay_detected``). A proof carrying an unknown/expired nonce
+store, so retrying with it verifies). On ``/token`` and ``/authorize``
+every other proof failure → 400 ``invalid_dpop_proof`` with the
+machine-readable reason. On ``/mcp`` (the resource server) every
+authentication failure → 401 with a ``WWW-Authenticate: DPoP``
+challenge carrying the same ``error`` as the body, the advertised
+``algs``, and ``resource_metadata`` pointing at the PRM document
+(RFC 9449 §7.1 / RFC 9728); missing or bad access token → 401
+``invalid_token``; replay → 401 ``invalid_dpop_proof`` (reason
+``replay_detected``). A proof carrying an unknown/expired nonce
 fails the same way; proofs without a nonce still verify (v0.1 compat).
 """
 
@@ -84,18 +94,63 @@ class GatewayState:
     upstream: httpx.AsyncClient
 
 
-def _proof_failure_response(state: GatewayState, reason: str) -> JSONResponse:
-    """Map a DPoP verification reason to (status, body[, headers])."""
+def _base_url(request: Request) -> str:
+    return str(request.base_url).rstrip("/")
+
+
+def _resource_metadata_url(request: Request) -> str:
+    return f"{_base_url(request)}/.well-known/oauth-protected-resource"
+
+
+def _dpop_challenge_headers(
+    state: GatewayState, request: Request, error: str
+) -> dict[str, str]:
+    """RFC 9449 §7.1 challenge for resource-server 401s.
+
+    The ``algs`` list is the registry's advertised list — the same
+    values the AS metadata and PRM publish, so all three discovery
+    surfaces agree. ``resource_metadata`` (RFC 9728) points clients at
+    the PRM document for the full discovery flow.
+    """
+    algs = " ".join(state.registry.advertised())
+    metadata_url = _resource_metadata_url(request).replace('"', "%22")
+    return {
+        "WWW-Authenticate": (
+            f'DPoP error="{error}", algs="{algs}", resource_metadata="{metadata_url}"'
+        )
+    }
+
+
+def _proof_failure_response(
+    state: GatewayState,
+    reason: str,
+    *,
+    request: Request | None = None,
+    resource_server: bool = False,
+) -> JSONResponse:
+    """Map a DPoP verification reason to (status, body[, headers]).
+
+    At the authorization server (``/token``, ``/authorize``) proof
+    failures are 400, except nonce mismatch (401 + fresh nonce). At
+    the resource server (``/mcp``) every proof failure is a 401 with
+    a ``WWW-Authenticate: DPoP`` challenge.
+    """
+    headers: dict[str, str] = {}
+    if resource_server and request is not None:
+        headers.update(_dpop_challenge_headers(state, request, "invalid_dpop_proof"))
     if reason == "nonce_mismatch":
         # M2: the nonce in the header is a real stored nonce, so a
         # client that retries with it passes the nonce policy check.
+        headers["DPoP-Nonce"] = state.oauth.issue_nonce()
         return JSONResponse(
             {"error": "invalid_dpop_proof", "reason": reason},
             status_code=401,
-            headers={"DPoP-Nonce": state.oauth.issue_nonce()},
+            headers=headers,
         )
     return JSONResponse(
-        {"error": "invalid_dpop_proof", "reason": reason}, status_code=400
+        {"error": "invalid_dpop_proof", "reason": reason},
+        status_code=401 if resource_server else 400,
+        headers=headers,
     )
 
 
@@ -106,6 +161,8 @@ def _verify_proof(
     htu: str,
     access_token: str | None,
     expected_cnf_jkt: str | None = None,
+    request: Request | None = None,
+    resource_server: bool = False,
 ) -> tuple[object | None, JSONResponse | None, str | None]:
     """Verify a proof; on success return (result, None, None).
 
@@ -120,7 +177,16 @@ def _verify_proof(
     )
     if not result.valid:
         reason = result.reason or "bad_proof"
-        return None, _proof_failure_response(state, reason), reason
+        return (
+            None,
+            _proof_failure_response(
+                state,
+                reason,
+                request=request,
+                resource_server=resource_server,
+            ),
+            reason,
+        )
     claims = result.claims or {}
     # M2 nonce policy: a proof that carries a nonce must carry one this
     # gateway issued and unexpired. Proofs without a nonce still verify
@@ -129,7 +195,12 @@ def _verify_proof(
     if nonce is not None and not state.oauth.valid_nonce(nonce):
         return (
             None,
-            _proof_failure_response(state, "nonce_mismatch"),
+            _proof_failure_response(
+                state,
+                "nonce_mismatch",
+                request=request,
+                resource_server=resource_server,
+            ),
             "nonce_mismatch",
         )
     proof_alg = "ES256"
@@ -137,22 +208,34 @@ def _verify_proof(
     if jwk.get("kty") == "AKP":
         proof_alg = jwk.get("alg", "")
     if not state.registry.allows_proof(proof_alg):
+        headers = (
+            _dpop_challenge_headers(state, request, "invalid_dpop_proof")
+            if resource_server and request is not None
+            else {}
+        )
         return (
             None,
             JSONResponse(
                 {"error": "invalid_dpop_proof", "reason": "unsupported_alg"},
-                status_code=400,
+                status_code=401 if resource_server else 400,
+                headers=headers,
             ),
             "unsupported_alg",
         )
     if expected_cnf_jkt is not None and not constant_time_equal(
         expected_cnf_jkt, result.jwk_thumbprint or ""
     ):
+        headers = (
+            _dpop_challenge_headers(state, request, "invalid_token")
+            if resource_server and request is not None
+            else {}
+        )
         return (
             None,
             JSONResponse(
                 {"error": "invalid_token", "reason": "cnf_mismatch"},
                 status_code=401,
+                headers=headers,
             ),
             "cnf_mismatch",
         )
@@ -160,13 +243,28 @@ def _verify_proof(
     jti = claims.get("jti")
     iat = claims.get("iat")
     if not isinstance(jti, str) or not isinstance(iat, int):
-        return None, _proof_failure_response(state, "missing_jti"), "missing_jti"
+        return (
+            None,
+            _proof_failure_response(
+                state,
+                "missing_jti",
+                request=request,
+                resource_server=resource_server,
+            ),
+            "missing_jti",
+        )
     if not state.replay.check_and_record(jti, iat):
+        headers = (
+            _dpop_challenge_headers(state, request, "invalid_dpop_proof")
+            if resource_server and request is not None
+            else {}
+        )
         return (
             None,
             JSONResponse(
                 {"error": "invalid_dpop_proof", "reason": "replay_detected"},
                 status_code=401,
+                headers=headers,
             ),
             "replay_detected",
         )
@@ -191,7 +289,7 @@ async def _health(request: Request) -> JSONResponse:
 
 async def _metadata(request: Request) -> JSONResponse:
     state: GatewayState = request.app.state.gateway
-    base = str(request.base_url).rstrip("/")
+    base = _base_url(request)
     return JSONResponse(
         {
             "issuer": state.config.issuer,
@@ -202,6 +300,28 @@ async def _metadata(request: Request) -> JSONResponse:
             "response_types_supported": ["code"],
             "dpop_signing_alg_values_supported": state.registry.advertised(),
             "require_pqc": state.registry.require_pqc,
+        }
+    )
+
+
+async def _protected_resource_metadata(request: Request) -> JSONResponse:
+    """RFC 9728 PRM + experimental MCP DPoP profile advertisement.
+
+    ``resource`` is the identifier clients call: the configured RFC
+    8707 resource when set, otherwise this gateway's own ``/mcp`` URL.
+    It is deliberately *not* ``config.effective_resource`` — that
+    defaults to the upstream URL, and advertising an internal
+    127.0.0.1 upstream address would send discovering clients to the
+    wrong place.
+    """
+    state: GatewayState = request.app.state.gateway
+    resource = state.config.resource or f"{_base_url(request)}/mcp"
+    return JSONResponse(
+        {
+            "resource": resource,
+            "authorization_servers": [state.config.issuer],
+            "dpop_signing_alg_values_supported": state.registry.advertised(),
+            "dpop_bound_access_tokens_required": True,
         }
     )
 
@@ -500,11 +620,18 @@ async def _mcp(request: Request) -> Response:
     auth = request.headers.get("authorization", "")
     scheme, _, token = auth.partition(" ")
     if scheme.lower() != "dpop" or not token:
-        _audit(
-            state, {"endpoint": "mcp", "decision": "denied", "reason": "missing_token"}
+        # Bearer presentation of a DPoP-bound token is a downgrade and
+        # is rejected like any other non-DPoP scheme.
+        reason = (
+            "unsupported_scheme"
+            if auth and scheme.lower() != "dpop"
+            else "missing_token"
         )
+        _audit(state, {"endpoint": "mcp", "decision": "denied", "reason": reason})
         return JSONResponse(
-            {"error": "invalid_token", "reason": "missing_token"}, status_code=401
+            {"error": "invalid_token", "reason": reason},
+            status_code=401,
+            headers=_dpop_challenge_headers(state, request, "invalid_token"),
         )
     proof = request.headers.get("dpop")
     if not proof:
@@ -514,6 +641,7 @@ async def _mcp(request: Request) -> Response:
         return JSONResponse(
             {"error": "invalid_dpop_proof", "reason": "missing_proof"},
             status_code=401,
+            headers=_dpop_challenge_headers(state, request, "invalid_dpop_proof"),
         )
     body = await request.body()
     try:
@@ -542,7 +670,9 @@ async def _mcp(request: Request) -> Response:
             },
         )
         return JSONResponse(
-            {"error": "invalid_token", "reason": reason}, status_code=status
+            {"error": "invalid_token", "reason": reason},
+            status_code=status,
+            headers=_dpop_challenge_headers(state, request, "invalid_token"),
         )
 
     try:
@@ -561,6 +691,8 @@ async def _mcp(request: Request) -> Response:
         htu=str(request.url),
         access_token=token,
         expected_cnf_jkt=(claims.get("cnf") or {}).get("jkt"),
+        request=request,
+        resource_server=True,
     )
     if error is not None:
         _audit(
@@ -670,6 +802,11 @@ def create_app(
             Route(
                 "/.well-known/oauth-authorization-server",
                 _metadata,
+                methods=["GET"],
+            ),
+            Route(
+                "/.well-known/oauth-protected-resource",
+                _protected_resource_metadata,
                 methods=["GET"],
             ),
             Route("/authorize", _authorize, methods=["GET"]),

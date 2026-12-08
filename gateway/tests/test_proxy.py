@@ -74,6 +74,7 @@ def test_stolen_token_replay_rejected(make_gateway):
     second = client.post("/mcp", json=body, headers=headers)
     assert second.status_code == 401
     assert second.json()["reason"] == "replay_detected"
+    assert 'error="invalid_dpop_proof"' in second.headers["www-authenticate"]
     assert len(gw["seen"]) == 1  # the replay never reached the upstream
 
 
@@ -96,6 +97,7 @@ def test_token_bound_to_other_key_rejected_and_jti_not_burned(make_gateway):
     )
     assert resp.status_code == 401
     assert resp.json()["reason"] == "cnf_mismatch"
+    assert 'error="invalid_token"' in resp.headers["www-authenticate"]
     # The failed proof's jti was NOT consumed (commit point is last).
     jti, iat = _proof_jti(proof_b)
     replay = gw["app"].state.gateway.replay
@@ -144,8 +146,11 @@ def test_wrong_resource_htu_rejected(make_gateway):
         json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
         headers={"Authorization": f"DPoP {token}", "DPoP": proof},
     )
-    assert resp.status_code == 400
+    # Resource-server proof failures are 401 + DPoP challenge
+    # (RFC 9449 §7.1), not the AS-side 400.
+    assert resp.status_code == 401
     assert resp.json()["reason"] == "htu_mismatch"
+    assert 'error="invalid_dpop_proof"' in resp.headers["www-authenticate"]
 
 
 def test_missing_headers(make_gateway):

@@ -267,6 +267,9 @@ def test_nonce_mismatch_then_retry_with_issued_nonce(make_gateway):
     assert first.json()["reason"] == "nonce_mismatch"
     issued = first.headers.get("dpop-nonce")
     assert issued, "401 must carry a fresh DPoP-Nonce"
+    # The nonce 401 also carries the resource-server DPoP challenge.
+    assert 'error="invalid_dpop_proof"' in first.headers["www-authenticate"]
+    assert "resource_metadata=" in first.headers["www-authenticate"]
     second = call_with_nonce(issued)
     assert second.status_code == 200, second.text
     assert len(gw["seen"]) == 1
