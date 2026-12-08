@@ -1,4 +1,4 @@
-# Seventy-Eight Token Thefts, One Missing Control — series index
+# Eighty-Five Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -636,6 +636,76 @@ next theft a non-event.
     forgery family, twenty-seventh outing — and the purest form of
     "the string is the identity": the identity itself is minted
     offline.
+79. [Seventy-Nine Token Thefts, One Missing Control](onlyoffice-workspace-default-signing-key-forgery-dpop-analysis.md)
+    — ONLYOFFICE Workspace 12.8.0 and earlier signed every
+    authentication token with the same shared default key, so an
+    unauthenticated attacker who knows the key can forge tokens for
+    any user, including administrators (CVE-2026-142118, CRITICAL
+    9.8, CWE-321, fixed in 12.9.0, which rotates every installation
+    to a per-install unique key and forces re-login). The forgery
+    family, twenty-eighth outing — the most widely deployed product
+    in the family so far, and the key was shared in silence until
+    the release notes said so.
+80. [Eighty Token Thefts, One Missing Control](komodo-default-jwt-secret-forgery-dpop-analysis.md)
+    — Komodo 1.13.0–2.3.4 shipped a published default for the secret
+    signing its login tokens, so an unauthenticated attacker can
+    forge login tokens for any user including the internal System
+    user (CVE-2026-133538, CRITICAL 9.8, CWE-1392); and the same
+    release sent login tokens in cleartext when Core was exposed
+    over plain HTTP (CVE-2026-133543, MEDIUM 6.8, CWE-319, reusable
+    up to 24 hours). The forgery family, twenty-ninth outing, and
+    the cleartext family, fifth outing — two routes to the same
+    string, one at issuance and one in transit.
+81. [Eighty-One Token Thefts, One Missing Control](maxkey-default-rsa-key-forgery-dpop-analysis.md)
+    — MaxKey 4.1.12 and earlier shipped its official image with the
+    full default `maxkey_rsa` RSA private key inside
+    `loginjwkkeystore.jwks`, and `/sign/login/jwt` verifies
+    externally supplied JWTs against it, so an unauthenticated
+    attacker can sign a login token offline for any existing enabled
+    user, including `admin` (CVE-2026-96783, CRITICAL 10.0, CWE-321,
+    reproduced against the official image by Tencent Xuanwu Lab's
+    XlabAI Team; no fixed version named yet). The forgery family,
+    thirtieth outing — and the victim is the identity system itself,
+    the front door of every system that trusts MaxKey as its login.
+82. [Eighty-Two Token Thefts, One Missing Control](dootask-3des-session-token-forgery-dpop-analysis.md)
+    — DooTask 0.25.39–1.11.0 encrypted session tokens with a
+    hard-coded 3DES-ECB key, deterministically, with no nonce or MAC,
+    so anyone who knows a target's userid, email, encrypt salt, and
+    last login time can compute the token (CVE-2026-146610, HIGH
+    8.1, CWE-321); and the work-report API hands those exact inputs
+    to any ordinary user who names the target as a recipient
+    (CVE-2026-146609, MEDIUM 6.5). The forgery family,
+    thirty-first outing — a closed loop, from leak to computed token
+    to administrator, with one ordinary account.
+83. [Eighty-Three Token Thefts, One Missing Control](hex-oauth-token-misdelivery-dpop-analysis.md)
+    — hex_core 0.19.0–0.22.0 sent the user's Hex.pm OAuth token to
+    the API of any configured repository with no API key of its own,
+    along with the refresh token and the two-factor code on demand —
+    and the same for a CI job's OIDC workload identity token
+    (CVE-2026-141265, HIGH 7.1, CWE-201, fixed in hex_core 0.22.0,
+    GHSA-jpr7-62cv-j99c). The misdelivery family, sixteenth outing —
+    the theft is total, not partial: the complete credential set,
+    delivered by the victim's own tooling.
+84. [Eighty-Four Token Thefts, One Missing Control](feathers-oauth-redirect-access-token-leak-dpop-analysis.md)
+    — Feathers `@feathersjs/authentication-oauth` 5.0.40–5.0.52 let
+    a crafted `redirect` parameter turn a relative `oauth.redirect`
+    into a protocol-relative URL, sending the victim's browser to an
+    attacker host with the Feathers JWT access token in the URL
+    fragment (CVE-2026-146579, MEDIUM 6.8, CWE-601, fixed in 5.0.53).
+    The stolen-session-credential replay family, ninth outing — the
+    hole is two characters wide, and the relative redirect is the
+    normal configuration.
+85. [Eighty-Five Token Thefts, One Missing Control](sylius-paypal-oauth-token-leak-dpop-analysis.md)
+    — The Sylius PayPal Plugin's unauthenticated refund webhook
+    accepted a resource URL from the request body and fetched it
+    carrying the merchant's live PayPal OAuth 2.0 access token, so
+    an attacker captures the token and can call PayPal's API as the
+    merchant — and the same request makes the plugin issue a real
+    refund with the merchant's own credentials (CVE-2026-97388,
+    CRITICAL 10.0, CWE-918, fixed in 1.7.9 / 2.0.11,
+    GHSA-68x5-h4fj-7x4j). The misdelivery family, seventeenth
+    outing — the token is not the only thing stolen; it is the
+    instrument of a second theft.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
