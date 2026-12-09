@@ -1,4 +1,4 @@
-# Eighty-Five Token Thefts, One Missing Control — series index
+# Eighty-Nine Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -706,6 +706,40 @@ next theft a non-event.
     GHSA-68x5-h4fj-7x4j). The misdelivery family, seventeenth
     outing — the token is not the only thing stolen; it is the
     instrument of a second theft.
+
+86. [Eighty-Six Token Thefts, One Missing Control](psono-sso-token-redirect-leak-dpop-analysis.md)
+    — Psono Server Enterprise Edition through 7.4.3 leaked SSO
+    login token identifiers through unvalidated return URLs (SAML
+    RelayState, CVE-2026-147394, HIGH 8.1; OIDC empty-string
+    prefix check, CVE-2026-147395, HIGH 8.1), and the Android app
+    received callbacks on a squattable custom URI scheme
+    (CVE-2026-147393, HIGH 7.1) — and redemption accepted a
+    caller-generated session key without binding to the browser
+    that authenticated. The stolen-session-credential replay
+    family, tenth outing — the design already binds the session
+    to a key; it just binds it to whoever shows up.
+87. [Eighty-Seven Token Thefts, One Missing Control](autodesk-fusion-websocket-token-theft-dpop-analysis.md)
+    — A malicious webpage could reach a running Autodesk Fusion's
+    local WebSocket service and obtain the user's authentication
+    tokens (CVE-2026-144308, HIGH 8.0, fixed in 2707.1.23;
+    siblings CVE-2026-144222/144223 via add-in and WebView
+    debugging). The stolen-session-credential replay family,
+    eleventh outing — the cross-site local-service shape of #14,
+    on the desktop.
+88. [Eighty-Eight Token Thefts, One Missing Control](vendure-job-data-session-token-dpop-analysis.md)
+    — Vendure before 3.7.3 serialized the full session, token
+    included, into job data the Admin API served back, so a
+    lower-privileged administrator could read and reuse a more
+    privileged administrator's session token (CVE-2026-144487,
+    HIGH 8.6, GHSA-32jm-mf7r-7qw5). The stored-token replay
+    family — and 3.7.3 closes the API path while the token is
+    still written to disk.
+89. [Eighty-Nine Token Thefts, One Missing Control](watchguard-access-portal-session-cookie-dpop-analysis.md)
+    — WatchGuard Fireware OS's Access Portal scoped its session
+    cookie to the parent domain, so a sibling subdomain could
+    collect and replay it (CVE-2026-88936, MEDIUM 5.3). The
+    stolen-session-credential replay family, twelfth outing —
+    the cookie-scope variant of #7.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
