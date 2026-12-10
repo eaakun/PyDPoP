@@ -1,4 +1,4 @@
-# Eighty-Nine Token Thefts, One Missing Control — series index
+# Ninety-One Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -740,6 +740,23 @@ next theft a non-event.
     collect and replay it (CVE-2026-88936, MEDIUM 5.3). The
     stolen-session-credential replay family, twelfth outing —
     the cookie-scope variant of #7.
+
+90. [Ninety Token Thefts, One Missing Control](authorizer-redirect-token-theft-dpop-analysis.md)
+    — Authorizer before 2.0.1 accepted an attacker-controlled
+    `redirect_uri` on six auth endpoints without checking the
+    configured `AllowedOrigins`, delivering password-reset,
+    magic-link, and full session tokens (access, id, and
+    refresh) to attacker-chosen destinations
+    (CVE-2026-146404, HIGH 8.6, GHSA-x3f4-v83f-7wp2). The
+    token-misdelivery family, redirect form — the allowlist
+    existed; six endpoints never called it.
+91. [Ninety-One Token Thefts, One Missing Control](skilltree-inception-token-idor-dpop-analysis.md)
+    — SkillTree before 4.6.1 let any authenticated user mint
+    a JWT carrying another user's full authorities, root
+    included, by naming them in the Inception token
+    endpoint's path (CVE-2026-92148, HIGH 8.8,
+    GHSA-gx26-q78q-6hxr). The other-user's-token family,
+    issuance-on-demand variant of #77 and #88.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
