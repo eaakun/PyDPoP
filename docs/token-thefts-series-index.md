@@ -1,4 +1,4 @@
-# Ninety-One Token Thefts, One Missing Control — series index
+# Ninety-Seven Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -757,6 +757,67 @@ next theft a non-event.
     endpoint's path (CVE-2026-92148, HIGH 8.8,
     GHSA-gx26-q78q-6hxr). The other-user's-token family,
     issuance-on-demand variant of #77 and #88.
+
+92. [Ninety-Two Token Thefts, One Missing Control](platformatic-mcp-oauth-redirect-token-leak-dpop-analysis.md)
+    — @platformatic/mcp 1.1.0 through before 2.5.3 let an
+    unauthenticated attacker steal a victim's OAuth access
+    token through an unvalidated `redirect_uri`: the
+    `/oauth/callback` handler appended the token to an
+    attacker-controlled URL (CVE-2026-149207, HIGH 7.5,
+    GHSA-2895-p8wj-5w38). The token-misdelivery family,
+    nineteenth outing — the MCP framework's own OAuth
+    flow, and the direct sibling of Authorizer #90.
+    Retrospective CVE publication: advisory 2026-10-07,
+    fix 2.5.3 released 2026-10-05.
+93. [Ninety-Three Token Thefts, One Missing Control](newclaw-dashboard-token-forgery-dpop-analysis.md)
+    — NewClaw's dashboard signed session tokens with an
+    HMAC key falling back to a publicly known value when
+    `DASHBOARD_PASSWORD` was unset, so a remote attacker
+    forged a bearer cookie token offline (CVE-2026-96779,
+    CRITICAL 9.8, GHSA-jpx8-29mp-v4hw, fixed in 2.0.1).
+    The forgery family, thirty-second occurrence.
+    Retrospective CVE publication: advisory 2026-07-20,
+    fix 2.0.1 released 2026-07-21.
+94. [Ninety-Four Token Thefts, One Missing Control](wcpos-pos-login-token-disclosure-dpop-analysis.md)
+    — WCPOS 1.8.0–1.11.0 did not restrict the host of the
+    redirect destination on its POS login page, sending
+    the logged-in user's JWT API access tokens to an
+    attacker-controlled site (CVE-2026-137720, HIGH 7.5,
+    WPScan CVSS 8.1, fixed in 1.11.1). The
+    token-misdelivery family, twentieth outing — the
+    third unvalidated redirect in a week, and the till
+    is the account that gets taken.
+95. [Ninety-Five Token Thefts, One Missing Control](taskview-cors-refresh-token-theft-dpop-analysis.md)
+    — Taskview Community before 1.57.0 accepted the
+    `null` origin with credentials, so an attacker's
+    sandboxed iframe could read a victim's refresh-token
+    responses cross-origin and steal access and refresh
+    tokens (CVE-2026-149212, HIGH, GHSA-p7h5-m7pj-2vq3).
+    The stolen-bearer family, CORS form — the refresh
+    token is the prize, and binding its redemption to a
+    client key is where sender constraint pays longest.
+    Retrospective CVE publication: fix commit 2026-10-04,
+    advisory 2026-11-14.
+96. [Ninety-Six Token Thefts, One Missing Control](craftcms-graphql-token-disclosure-dpop-analysis.md)
+    — Craft CMS let an unauthenticated attacker run
+    arbitrary SQL through its public GraphQL endpoint and
+    read every table, including users' password hashes and
+    GraphQL access tokens (CVE-2026-149920, CRITICAL 9.8,
+    GHSA-vr5f-x4ch-vcpx, fixed in 4.18.10 / 5.12.6 /
+    6.0.0-beta.4). The stored-token replay family — with
+    the honest boundary stated plainly: DPoP does not fix
+    SQL injection, but a sender-bound token survives even
+    a total database read. Details embargoed until
+    2027-01-04.
+97. [Ninety-Seven Token Thefts, One Missing Control](grav-form-session-id-disclosure-dpop-analysis.md)
+    — Grav 2.0.0 through before 2.2.35 named a form's
+    pending-upload folder after the visitor's raw PHP
+    session id and wrote that path into the saved entry,
+    so a publisher could read a super admin's session id
+    and replay it (CVE-2026-149469, HIGH,
+    GHSA-535p-q4f5-hc5c, fixed in 2.2.35). The
+    stolen-session-credential replay family, thirteenth
+    outing — the credential, filed as paperwork.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
