@@ -4,6 +4,16 @@ All notable changes to pydpop. Format follows [Keep a Changelog](https://keepach
 
 ## [Unreleased]
 
+### Security
+
+- [security] Gateway: duplicate `DPoP` headers are now rejected
+  (401 `invalid_dpop_proof`, reason `duplicate_proof`) on `/token`,
+  `/mcp`, and `/authorize`. The mapping-style header lookup kept one
+  proof and silently ignored the other, so a request carrying two
+  proofs was verified against only one of them (live-test defect,
+  2026-12-08). Raw ASGI header entries are counted, and a
+  comma-folded value is rejected the same way.
+
 ### Fixed
 
 - `dpop audit-release` now parses the Sigstore bundle the SLSA

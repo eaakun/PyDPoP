@@ -121,6 +121,27 @@ def _dpop_challenge_headers(
     }
 
 
+def _dpop_proof_header(request: Request) -> tuple[str | None, bool]:
+    """Return (proof, duplicated) counting raw ASGI header entries.
+
+    ``request.headers`` is a mapping: with duplicate ``DPoP`` headers
+    it silently yields one of them, so a second proof would be
+    ignored instead of rejected (RFC 9449 allows exactly one proof).
+    Count the raw scope entries, and also treat a comma-joined value
+    as duplicates — some proxies fold repeated headers that way, and
+    a compact JWS never contains a comma.
+    """
+    values = [
+        value.decode("latin-1")
+        for name, value in request.scope.get("headers", [])
+        if name.lower() == b"dpop"
+    ]
+    if not values:
+        return None, False
+    if len(values) > 1 or "," in values[0]:
+        return None, True
+    return values[0], False
+
 def _proof_failure_response(
     state: GatewayState,
     reason: str,
@@ -389,8 +410,8 @@ async def _authorize(request: Request) -> Response:
     sub = q.get("sub")
     if not sub:
         return deny("invalid_request")
-    proof = request.headers.get("dpop")
-    if not proof:
+    proof, duplicated = _dpop_proof_header(request)
+    if duplicated or not proof:
         return deny("invalid_dpop_proof")
     htu = str(request.url).split("?")[0]
     result, error, reason = _verify_proof(
@@ -461,7 +482,16 @@ async def _token_code_exchange(
     request: Request, state: GatewayState, params: dict[str, str]
 ) -> JSONResponse:
     """M2 code exchange: single-use code + PKCE + resource + DPoP binding."""
-    proof = request.headers.get("dpop")
+    proof, duplicated = _dpop_proof_header(request)
+    if duplicated:
+        _audit(
+            state,
+            {"endpoint": "token", "decision": "denied", "reason": "duplicate_proof"},
+        )
+        return JSONResponse(
+            {"error": "invalid_dpop_proof", "reason": "duplicate_proof"},
+            status_code=401,
+        )
     if not proof:
         _audit(
             state,
@@ -557,7 +587,16 @@ async def _token_dev_issuance(
     request: Request, state: GatewayState, params: dict[str, str]
 ) -> JSONResponse:
     """v0.1 dev/local issuance: JSON {"sub"} + DPoP proof, unchanged."""
-    proof = request.headers.get("dpop")
+    proof, duplicated = _dpop_proof_header(request)
+    if duplicated:
+        _audit(
+            state,
+            {"endpoint": "token", "decision": "denied", "reason": "duplicate_proof"},
+        )
+        return JSONResponse(
+            {"error": "invalid_dpop_proof", "reason": "duplicate_proof"},
+            status_code=401,
+        )
     if not proof:
         _audit(
             state,
@@ -633,7 +672,17 @@ async def _mcp(request: Request) -> Response:
             status_code=401,
             headers=_dpop_challenge_headers(state, request, "invalid_token"),
         )
-    proof = request.headers.get("dpop")
+    proof, duplicated = _dpop_proof_header(request)
+    if duplicated:
+        _audit(
+            state,
+            {"endpoint": "mcp", "decision": "denied", "reason": "duplicate_proof"},
+        )
+        return JSONResponse(
+            {"error": "invalid_dpop_proof", "reason": "duplicate_proof"},
+            status_code=401,
+            headers=_dpop_challenge_headers(state, request, "invalid_dpop_proof"),
+        )
     if not proof:
         _audit(
             state, {"endpoint": "mcp", "decision": "denied", "reason": "missing_proof"}
