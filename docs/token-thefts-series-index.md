@@ -1,4 +1,4 @@
-# Ninety-Seven Token Thefts, One Missing Control — series index
+# One Hundred Three Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -818,6 +818,56 @@ next theft a non-event.
     GHSA-535p-q4f5-hc5c, fixed in 2.2.35). The
     stolen-session-credential replay family, thirteenth
     outing — the credential, filed as paperwork.
+
+98. [Ninety-Eight Token Thefts, One Missing Control](bruno-github-token-clone-host-dpop-analysis.md)
+    — Bruno v3.3.0 through v4.3.0 attached the user's
+    GitHub token to any clone URL without a host check, so
+    a `bruno://` deep link to an attacker's server captured
+    the token as HTTP Basic credentials on Clone
+    (CVE-2026-150266, HIGH 8.6, GHSA-rgp4-7xcc-wmvq, fixed
+    in v4.4.0). The token-misdelivery family — the client
+    mails the credential to whoever owns the link.
+99. [Ninety-Nine Token Thefts, One Missing Control](mcp-inspector-ema-credential-forwarding-dpop-analysis.md)
+    — The official MCP Inspector's EMA (SEP-990) pipeline
+    followed cross-origin 307/308 redirects with token
+    request bodies, accepted plaintext `http://` token
+    endpoints, and sent pre-configured credentials without
+    issuer pinning (GHSA-29xf-gpc8-j9v3, MEDIUM, fixed in
+    2.19.0; no CVE). The MCP ecosystem's own reference
+    tooling, repeating the series' core shape.
+100. [One Hundred Token Thefts, One Missing Control](pangolin-browser-gateway-token-disclosure-dpop-analysis.md)
+    — Pangolin 1.19.3 before 1.27.2 trusted a
+    client-supplied `p-host` header on its browser-gateway
+    pages with no session or resource check, so an
+    unauthenticated client could read another
+    organization's decrypted gateway `authToken` plus its
+    internal IP and port (CVE-2026-149952, HIGH 8.7,
+    GHSA-644r-xxfr-r2cx, fixed in 1.27.2). Encrypted at
+    rest, decrypted for whoever asked.
+101. [One Hundred One Token Thefts, One Missing Control](incus-token-disclosure-dpop-analysis.md)
+    — Incus before 7.7.0 handed its webui proxy token to
+    the browser on a command line any local user could
+    read (CVE-2026-150324, HIGH 7.3), and returned the
+    complete server configuration — OpenFGA admin token
+    included — to read-only viewers (CVE-2026-150331,
+    CRITICAL 9.0). The disclosed-token replay family,
+    twice in one batch; the sibling OIDC-audience flaw is
+    explicitly not claimed.
+102. [One Hundred Two Token Thefts, One Missing Control](seafile-sqli-admin-token-dpop-analysis.md)
+    — Seafile Seafevents through 13.0.32 / 14.0.12 let an
+    authenticated legacy-wiki owner inject SQL through
+    crafted Markdown filenames and read administrator API
+    tokens back through smart-links (CVE-2026-150206,
+    HIGH 8.7). The stored-token replay family,
+    SQL-injection form — DPoP does not fix the injection;
+    it keeps the read from minting administrators.
+103. [One Hundred Three Token Thefts, One Missing Control](fossbilling-csv-export-api-token-dpop-analysis.md)
+    — FOSSBilling 0.4.0 through 0.8.5 let export-only
+    staff pull `pass`, `salt`, and reusable `api_token`
+    columns for arbitrary clients through CSV export,
+    bypassing the view/manage-keys permission boundary
+    (CVE-2026-103924, HIGH 8.4, GHSA-7g99-jmf3-w4gx, fixed
+    in 0.8.6). A spreadsheet of live identities.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
