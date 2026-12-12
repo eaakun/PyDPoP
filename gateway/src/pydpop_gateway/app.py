@@ -758,14 +758,26 @@ async def _mcp(request: Request) -> Response:
         return error
     assert result is not None
 
+    # Forward the MCP Streamable HTTP transport headers (allowlist only;
+    # Authorization/DPoP/Cookie/Origin never cross to the upstream).
+    # A real streamable-HTTP server rejects a JSON-only Accept with 406
+    # and carries its session in Mcp-Session-Id, so dropping these makes
+    # the gateway unusable with real MCP clients/servers.
+    forward_headers = {
+        "content-type": "application/json",
+        "accept": request.headers.get(
+            "accept", "application/json, text/event-stream"
+        ),
+    }
+    for name in ("mcp-session-id", "mcp-protocol-version", "last-event-id"):
+        value = request.headers.get(name)
+        if value:
+            forward_headers[name] = value
     try:
         upstream = await state.upstream.post(
             state.config.upstream_url,
             content=body,
-            headers={
-                "content-type": "application/json",
-                "accept": "application/json",
-            },
+            headers=forward_headers,
         )
     except httpx.HTTPError as exc:
         _audit(
@@ -793,10 +805,16 @@ async def _mcp(request: Request) -> Response:
             "token_fp": token_thumbprint(token),
         },
     )
+    response_headers = {}
+    for name in ("mcp-session-id", "mcp-protocol-version"):
+        value = upstream.headers.get(name)
+        if value:
+            response_headers[name] = value
     return Response(
         content=upstream.content,
         status_code=upstream.status_code,
         media_type=upstream.headers.get("content-type", "application/json"),
+        headers=response_headers,
     )
 
 
