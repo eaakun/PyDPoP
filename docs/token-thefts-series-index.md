@@ -1,4 +1,4 @@
-# One Hundred Three Token Thefts, One Missing Control — series index
+# One Hundred Six Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -868,6 +868,32 @@ next theft a non-event.
     bypassing the view/manage-keys permission boundary
     (CVE-2026-103924, HIGH 8.4, GHSA-7g99-jmf3-w4gx, fixed
     in 0.8.6). A spreadsheet of live identities.
+
+104. [One Hundred Four Token Thefts, One Missing Control](hanko-default-secret-oauth-state-forgery-dpop-analysis.md)
+    — Hanko before 3.2.2 ran on a hard-coded default
+    `secret_keys` value when none was configured; the
+    public key encrypts third-party OAuth state, so an
+    unauthenticated attacker could forge state with a
+    chosen `redirect_to`/`code_verifier`, capture the
+    victim's one-time `hanko_token`, and redeem it for a
+    full session (CVE-2026-150644, HIGH 8.6,
+    GHSA-f69f-xmgp-jr7p, fixed in 3.2.2).
+105. [One Hundred Five Token Thefts, One Missing Control](external-secrets-sa-token-misdelivery-dpop-analysis.md)
+    — External Secrets Operator for Red Hat OpenShift
+    could be configured by a secret-managing tenant to
+    send the controller's own service account token to an
+    attacker-controlled destination, yielding cluster
+    administrator privileges (CVE-2026-130877, CRITICAL
+    9.9). The token-misdelivery family at cluster-admin
+    altitude.
+106. [One Hundred Six Token Thefts, One Missing Control](openemr-onetime-token-replay-dpop-analysis.md)
+    — OpenEMR 7.0.1 before 8.4.0 stored
+    `enforce_onetime_use`/`max_access_count` on its
+    patient-portal tokens and never enforced either, so
+    a captured `service_auth` token replayed until
+    expiry — 14 days in the invoice flow — minting fresh
+    portal sessions over PHI (CVE-2026-150666, HIGH 8.3,
+    GHSA-xg3m-9pfq-c8r6, fixed in 8.4.0).
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
