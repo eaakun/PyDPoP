@@ -1,4 +1,4 @@
-# One Hundred Six Token Thefts, One Missing Control — series index
+# One Hundred Nine Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -894,6 +894,30 @@ next theft a non-event.
     expiry — 14 days in the invoice flow — minting fresh
     portal sessions over PHI (CVE-2026-150666, HIGH 8.3,
     GHSA-xg3m-9pfq-c8r6, fixed in 8.4.0).
+
+107. [One Hundred Seven Token Thefts, One Missing Control](yurunhttp-redirect-cookie-misdelivery-dpop-analysis.md)
+    — YurunHttp before 5.1.1 forwarded `Authorization`
+    headers, basic credentials, and cookies to
+    cross-host redirect targets, and its cookie jar
+    sent host-only session cookies to every host the
+    client contacted (CVE-2026-151178, HIGH 8.2;
+    CVE-2026-151179, HIGH 8.3; fixed in 5.1.1). The
+    token-misdelivery family, doubled, in the
+    PHP/Swoole ecosystem.
+108. [One Hundred Eight Token Thefts, One Missing Control](sharefile-wopi-token-forgery-dpop-analysis.md)
+    — Progress ShareFile Storage Zones Controller
+    6.0.0–6.0.3 insufficiently verified WOPI access
+    token authenticity, so a remote unauthenticated
+    attacker could forge tokens and read or modify
+    resources (CVE-2026-133833, CRITICAL 9.1; fixed
+    in V6.1.x / v5.12.8). The token-forgery family at
+    enterprise altitude.
+109. [One Hundred Nine Token Thefts, One Missing Control](avideo-public-token-restreamer-dpop-analysis.md)
+    — WWBN AVideo's Live plugin accepted a token
+    rendered on public pages, bound to no user and no
+    purpose, as authentication for its restreamer and
+    RTMP control endpoints (CVE-2026-151497, HIGH
+    8.8, GHSA-m85x-4fv7-xcwp, fixed in 29.10.0).
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
