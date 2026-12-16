@@ -1,4 +1,4 @@
-# One Hundred Nine Token Thefts, One Missing Control — series index
+# One Hundred Twelve Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -918,6 +918,30 @@ next theft a non-event.
     purpose, as authentication for its restreamer and
     RTMP control endpoints (CVE-2026-151497, HIGH
     8.8, GHSA-m85x-4fv7-xcwp, fixed in 29.10.0).
+
+110. [One Hundred Ten Token Thefts, One Missing Control](grails-oauth-callback-token-theft-dpop-analysis.md)
+    — Apache Grails Spring Security REST accepted any
+    OAuth `callback` URL and redirected the browser
+    there with a newly issued REST access token
+    appended, delivering the victim's token to an
+    attacker-chosen site (CVE-2026-129108, disclosed
+    2026-12-15; fixed in Grails 7.0.18 / 7.1.8 /
+    7.2.5 / 8.0.1).
+111. [One Hundred Eleven Token Thefts, One Missing Control](mcp-atlassian-bearer-forwarding-dpop-analysis.md)
+    — mcp-atlassian's attachment-download tools
+    forwarded the service Bearer token and custom
+    secret headers to off-origin URLs named by
+    attachment metadata or redirects
+    (CVE-2026-152952, CRITICAL 9.3; CVE-2026-152962,
+    HIGH 8.7; fixed before 0.24.1). The
+    token-misdelivery family, MCP edition.
+112. [One Hundred Twelve Token Thefts, One Missing Control](grails-encrypted-jwt-forgery-dpop-analysis.md)
+    — Apache Grails Spring Security REST accepted
+    JWTs encrypted to the application's RSA public
+    key without any signature, so anyone could
+    authenticate as any user where encrypted JWTs
+    were enabled (CVE-2026-129701, CRITICAL 9.8;
+    fixed in Grails 7.0.18 / 7.1.8 / 7.2.5 / 8.0.1).
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
