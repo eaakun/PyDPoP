@@ -1,4 +1,4 @@
-# One Hundred Twelve Token Thefts, One Missing Control — series index
+# One Hundred Fifteen Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -942,6 +942,30 @@ next theft a non-event.
     authenticate as any user where encrypted JWTs
     were enabled (CVE-2026-129701, CRITICAL 9.8;
     fixed in Grails 7.0.18 / 7.1.8 / 7.2.5 / 8.0.1).
+
+113. [One Hundred Thirteen Token Thefts, One Missing Control](grizzly-redirect-credential-forwarding-dpop-analysis.md)
+    — Eclipse Grizzly Async HTTP Client forwarded the
+    original request's `Authorization` and
+    `Proxy-Authorization` headers, cookies, and
+    authentication realm to cross-origin redirect
+    targets, delivering bearer <redacted> to
+    attacker-chosen hosts (CVE-2026-104654, HIGH 8.2;
+    fixed in 5.0.1). The token-misdelivery family,
+    Java HTTP-client edition.
+114. [One Hundred Fourteen Token Thefts, One Missing Control](boruta-code-as-access-token-dpop-analysis.md)
+    — boruta's token cache keyed codes and access
+    tokens by value alone and never checked the type
+    on a cache hit, so an unexchanged authorization
+    code worked as a bearer access token with no
+    client secret or PKCE verifier (CVE-2026-147604,
+    HIGH 7.6, GHSA-chcp-63fg-cmh2; fixed in 2.3.9).
+115. [One Hundred Fifteen Token Thefts, One Missing Control](mendix-signin-token-disclosure-dpop-analysis.md)
+    — Mendix Forgot Password stored its auto-sign-in
+    token where unauthenticated callers could read
+    it; polling the table during a victim's reset
+    yielded a live token and the account
+    (CVE-2026-152677, CVSS v4.0 8.6, Siemens
+    SSA-282898; fixed in V6.6.0).
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
