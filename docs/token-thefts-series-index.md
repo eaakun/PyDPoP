@@ -1,4 +1,4 @@
-# One Hundred Eighteen Token Thefts, One Missing Control — series index
+# One Hundred Nineteen Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -986,6 +986,14 @@ next theft a non-event.
     the session to whoever named the destination
     (CVE-2026-146980, HIGH 8.8, GHSA-gjr2-ph6j-4q4h;
     inherited from OpenAM).
+
+119. [One Hundred Nineteen Token Thefts, One Missing Control](orjson-parser-claim-rewrite-dpop-analysis.md)
+    — orjson's weak-hash key cache let a chosen key name
+    collide with a cached one, so `orjson.loads` read a
+    signed JWT payload `{"admin": false, ...}` as
+    `{"admin": true}`: the signature held, the claims
+    acted on were never signed (CVE-2026-111182,
+    CVSS 8.2, CERT/CC VU#691395; no upstream fix).
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
