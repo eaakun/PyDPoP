@@ -1,4 +1,4 @@
-# One Hundred Fifteen Token Thefts, One Missing Control — series index
+# One Hundred Eighteen Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -966,6 +966,26 @@ next theft a non-event.
     yielded a live token and the account
     (CVE-2026-152677, CVSS v4.0 8.6, Siemens
     SSA-282898; fixed in V6.6.0).
+
+116. [One Hundred Sixteen Token Thefts, One Missing Control](waline-oauth-redirect-jwt-theft-dpop-analysis.md)
+    — Waline's OAuth callback appended the freshly
+    issued JWT to an unvalidated caller-supplied
+    `redirect` URL, mailing the bearer string to an
+    attacker server (CVE-2026-154829, HIGH 8.6,
+    GHSA-6g53-h3wf-jm7j; fixed in 1.43.7). The
+    token-misdelivery family, redirect form.
+117. [One Hundred Seventeen Token Thefts, One Missing Control](stump-oidc-redirect-token-theft-dpop-analysis.md)
+    — Stump's OIDC authorize endpoint carried a
+    caller-supplied `redirect_uri` in client-controlled
+    state, delivering the victim's access and refresh
+    tokens to an attacker site (CVE-2026-155354,
+    HIGH 8.6, GHSA-5j22-3mrq-ffx4; fixed in 0.1.15).
+118. [One Hundred Eighteen Token Thefts, One Missing Control](wrenam-cdsso-token-post-dpop-analysis.md)
+    — Wren:AM's CDSSO servlet auto-posted the user's
+    SSO token ID to an unverified `goto` URL, handing
+    the session to whoever named the destination
+    (CVE-2026-146980, HIGH 8.8, GHSA-gjr2-ph6j-4q4h;
+    inherited from OpenAM).
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
