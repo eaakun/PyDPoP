@@ -309,8 +309,17 @@ async def _health(request: Request) -> JSONResponse:
 
 
 async def _metadata(request: Request) -> JSONResponse:
+    """RFC 8414 AS metadata, canonical form.
+
+    Endpoints are derived from the configured issuer, never from the
+    request Host: the same gateway may be reachable under alias
+    hostnames, and a Host-derived endpoint set paired with the
+    configured issuer would be a hybrid document (issuer and
+    endpoints on different origins) that strict clients reject.
+    The document is therefore identical on every hostname.
+    """
     state: GatewayState = request.app.state.gateway
-    base = _base_url(request)
+    base = state.config.issuer.rstrip("/")
     return JSONResponse(
         {
             "issuer": state.config.issuer,

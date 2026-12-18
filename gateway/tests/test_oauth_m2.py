@@ -113,7 +113,7 @@ def test_metadata_advertises_authorize_and_s256(make_gateway):
     resp = gw["client"].get("/.well-known/oauth-authorization-server")
     assert resp.status_code == 200
     meta = resp.json()
-    assert meta["authorization_endpoint"] == f"{BASE}/authorize"
+    assert meta["authorization_endpoint"] == f"{gw['config'].issuer}/authorize"
     assert meta["code_challenge_methods_supported"] == ["S256"]
     assert meta["grant_types_supported"] == ["authorization_code"]
     assert meta["response_types_supported"] == ["code"]

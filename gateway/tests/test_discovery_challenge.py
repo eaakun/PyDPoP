@@ -128,3 +128,27 @@ def test_bad_token_and_bad_proof_challenges(make_gateway):
     assert bad_proof.json()["reason"] == "htu_mismatch"
     _assert_challenge(bad_proof, "invalid_dpop_proof")
     assert len(gw["seen"]) == 0
+
+
+def test_as_metadata_canonical_regardless_of_host(make_gateway):
+    """AS metadata endpoints follow the configured issuer, not Host.
+
+    The gateway may be reachable under alias hostnames; deriving
+    endpoints from the request Host while issuer stays configured
+    yields a hybrid document strict RFC 8414 clients reject. The
+    document must be identical on every hostname.
+    """
+    gw = make_gateway()
+    issuer = gw["config"].issuer
+    canonical = gw["client"].get("/.well-known/oauth-authorization-server")
+    assert canonical.status_code == 200
+    alias = gw["client"].get(
+        "/.well-known/oauth-authorization-server",
+        headers={"Host": "alias.example.local"},
+    )
+    assert alias.status_code == 200
+    assert alias.json() == canonical.json()
+    meta = alias.json()
+    assert meta["issuer"] == issuer
+    assert meta["authorization_endpoint"] == f"{issuer}/authorize"
+    assert meta["token_endpoint"] == f"{issuer}/token"
