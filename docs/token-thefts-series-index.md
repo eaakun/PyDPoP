@@ -1,4 +1,4 @@
-# One Hundred Nineteen Token Thefts, One Missing Control — series index
+# One Hundred Twenty-Four Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -994,6 +994,40 @@ next theft a non-event.
     `{"admin": true}`: the signature held, the claims
     acted on were never signed (CVE-2026-111182,
     CVSS 8.2, CERT/CC VU#691395; no upstream fix).
+
+120. [One Hundred Twenty Token Thefts, One Missing Control](a2a-java-cross-agent-bearer-disclosure-dpop-analysis.md)
+    — the official A2A Java SDK keyed stored credentials by
+    `(sessionId, securitySchemeName)` with no agent/origin
+    binding, so a malicious agent advertising a trusted
+    agent's public scheme name collected its bearer token
+    and replayed it (GHSA-5v7g-8v7c-2wg5, Moderate,
+    disclosed 2026-12-18). The advisory itself names sender
+    constraints as a blast-radius bound.
+121. [One Hundred Twenty-One Token Thefts, One Missing Control](coral-talk-oauth-redirect-token-theft-dpop-analysis.md)
+    — Coral Talk's OAuth2 `redirectTo` validation rejected
+    only values containing `//`, so a crafted login link
+    delivered the victim's access token to an attacker host
+    after Google/Facebook/OIDC sign-in (CVE-2026-155638,
+    HIGH 8.6; fixed in 10.0.2).
+122. [One Hundred Twenty-Two Token Thefts, One Missing Control](pdfmake-redirect-credential-forwarding-dpop-analysis.md)
+    — pdfmake's `fetchUrl()` resent caller-supplied
+    `Authorization`/`Cookie` headers to cross-origin
+    redirect targets (CVE-2026-155673, HIGH 8.2 CVSS v4.0;
+    0.3.8–0.3.16, patch commit, no fixed release named).
+123. [One Hundred Twenty-Three Token Thefts, One Missing Control](agenta-default-auth-key-token-forgery-dpop-analysis.md)
+    — Agenta's shipped `replace-me` placeholder was both
+    the platform admin credential and the `Secret` token
+    signing key when `AGENTA_AUTH_KEY` was unset or
+    unchanged (CVE-2026-155908, CRITICAL 9.3,
+    GHSA-8vcf-qp96-h3cw; fixed in 0.133.2).
+124. [One Hundred Twenty-Four Token Thefts, One Missing Control](lxd-trust-token-capture-dpop-analysis.md)
+    — LXD's `lxc remote add` skipped the trust token's
+    certificate fingerprint under CA-valid TLS and
+    `lxd-convert` reconnected without pinning the approved
+    fingerprint, letting an attacker endpoint capture the
+    bearer enrollment token and register their own client
+    certificate (CVE-2026-135364 / CVE-2026-135371, HIGH
+    8.3; fixed in 6.10.4 LTS candidate).
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
