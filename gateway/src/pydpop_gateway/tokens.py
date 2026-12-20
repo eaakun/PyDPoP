@@ -222,7 +222,7 @@ def verify_access_token(
     token: str,
     issuer_keys: IssuerKeys,
     *,
-    issuer: str | None = None,
+    issuer: str | tuple[str, ...] | None = None,
     now: int | None = None,
     clock_skew: int = 60,
     expected_aud: str | None = None,
@@ -232,6 +232,11 @@ def verify_access_token(
     ``expected_aud`` (M2, RFC 8707): when the token carries an ``aud``
     claim, it must contain this resource; tokens without ``aud`` (the
     v0.1 dev flow) are accepted unchanged for backward compatibility.
+
+    ``issuer`` may be a tuple of accepted ``iss`` values (same signing
+    keys) for an issuer-domain migration window: the resource server
+    accepts tokens minted under the old and the new issuer until the
+    old ones expire, then the old value is dropped from config.
     """
     now = now if now is not None else int(time.time())
     # Dispatch on the header alg before any crypto (no secret involved).
@@ -246,8 +251,10 @@ def verify_access_token(
     if alg not in SUPPORTED_ALGS or not issuer_keys.has(alg):
         raise TokenError("unknown_alg", f"no issuer key for alg: {alg!r}")
     claims = verify_jwt_signature(token, issuer_keys.public_jwks()[alg])
-    if issuer is not None and claims.get("iss") != issuer:
-        raise TokenError("wrong_issuer", "issuer mismatch")
+    if issuer is not None:
+        accepted = (issuer,) if isinstance(issuer, str) else tuple(issuer)
+        if claims.get("iss") not in accepted:
+            raise TokenError("wrong_issuer", "issuer mismatch")
     exp = claims.get("exp")
     if not isinstance(exp, int) or exp + clock_skew < now:
         raise TokenError("expired_token", "token expired")

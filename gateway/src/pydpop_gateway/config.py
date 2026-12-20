@@ -23,6 +23,9 @@ class GatewayConfig:
     port: int = DEFAULT_PORT
     upstream_url: str = "http://127.0.0.1:8472/mcp"
     issuer: str = "https://gateway.local"
+    # Extra ``iss`` values the resource server also accepts (same keys),
+    # for an issuer-domain migration window. Empty = single issuer.
+    accepted_issuers: tuple[str, ...] = ()
     issuer_keys_file: str = "issuer-keys.json"
     default_alg: str = DEFAULT_ALG
     allowed_algs: tuple[str, ...] = SUPPORTED_ALGS
@@ -35,6 +38,12 @@ class GatewayConfig:
     resource: str | None = None
     # Registered OAuth clients for the M2 code flow (empty = no code flow).
     clients: tuple[OAuthClient, ...] = ()
+
+    @property
+    def rs_accepted_issuers(self) -> tuple[str, ...]:
+        """Issuers the RS accepts: the configured one plus migration extras."""
+        extras = tuple(i for i in self.accepted_issuers if i != self.issuer)
+        return (self.issuer, *extras)
 
     @property
     def effective_resource(self) -> str:
@@ -77,6 +86,7 @@ def load_config(path: str) -> GatewayConfig:
         port=server.get("port", DEFAULT_PORT),
         upstream_url=upstream.get("url", "http://127.0.0.1:8472/mcp"),
         issuer=issuer.get("issuer", "https://gateway.local"),
+        accepted_issuers=tuple(issuer.get("accepted_issuers", [])),
         issuer_keys_file=issuer.get("keys_file", "issuer-keys.json"),
         default_alg=issuer.get("default_alg", DEFAULT_ALG),
         allowed_algs=allowed,
@@ -98,6 +108,9 @@ def _validate(cfg: GatewayConfig) -> None:
         raise ValueError("token_ttl_seconds must be positive")
     if not cfg.upstream_url.startswith(("http://", "https://")):
         raise ValueError(f"upstream url must be http(s): {cfg.upstream_url!r}")
+    for extra in cfg.accepted_issuers:
+        if not isinstance(extra, str) or "://" not in extra:
+            raise ValueError(f"accepted_issuers entries must be absolute URIs: {extra!r}")
     if cfg.resource is not None and "://" not in cfg.resource:
         raise ValueError(f"resource must be an absolute URI: {cfg.resource!r}")
     for client in cfg.clients:
@@ -120,6 +133,9 @@ url = "http://127.0.0.1:8472/mcp"
 
 [issuer]
 issuer = "https://gateway.local"
+# Issuer-domain migration window only: extra iss values (same keys) the
+# resource server also accepts until old-issuer tokens expire, then remove.
+# accepted_issuers = ["https://old-gateway.example"]
 keys_file = "issuer-keys.json"
 # Hybrid by default: ML-DSA-44-ES256 proofs fit the 8 KB header cap.
 # ES256 is P-256; the Dec 3 2026 NSA checklist puts non-P-384/P-521

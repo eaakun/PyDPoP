@@ -77,6 +77,31 @@ def test_wrong_issuer_rejected():
     assert exc.value.reason == "wrong_issuer"
 
 
+def test_dual_issuer_migration_window():
+    # RS accepts old + new iss (same keys) during a domain migration;
+    # anything outside the accepted set is still wrong_issuer.
+    keys = IssuerKeys.generate(("ES256",))
+    old = mint_token(
+        keys, "ES256", sub="alice", cnf_jkt="abc", issuer="https://old.example"
+    )
+    new = mint_token(
+        keys, "ES256", sub="alice", cnf_jkt="abc", issuer="https://new.example"
+    )
+    accepted = ("https://new.example", "https://old.example")
+    assert verify_access_token(old, keys, issuer=accepted)["iss"] == "https://old.example"
+    assert verify_access_token(new, keys, issuer=accepted)["iss"] == "https://new.example"
+    # Window closed: old-issuer token rejected again.
+    with pytest.raises(TokenError) as exc:
+        verify_access_token(old, keys, issuer="https://new.example")
+    assert exc.value.reason == "wrong_issuer"
+    other = mint_token(
+        keys, "ES256", sub="alice", cnf_jkt="abc", issuer="https://other.example"
+    )
+    with pytest.raises(TokenError) as exc:
+        verify_access_token(other, keys, issuer=accepted)
+    assert exc.value.reason == "wrong_issuer"
+
+
 def test_unknown_alg_header_rejected():
     keys = IssuerKeys.generate(("ES256",))
     token = mint_token(

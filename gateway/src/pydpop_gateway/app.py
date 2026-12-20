@@ -737,7 +737,7 @@ async def _mcp(request: Request) -> Response:
         claims = verify_access_token(
             token,
             state.issuer_keys,
-            issuer=state.config.issuer,
+            issuer=state.config.rs_accepted_issuers,
             expected_aud=state.config.effective_resource,
         )
     except TokenError as exc:
