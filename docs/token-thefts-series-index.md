@@ -1,4 +1,4 @@
-# One Hundred Twenty-Four Token Thefts, One Missing Control — series index
+# One Hundred Twenty-Five Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -1028,6 +1028,20 @@ next theft a non-event.
     bearer enrollment token and register their own client
     certificate (CVE-2026-135364 / CVE-2026-135371, HIGH
     8.3; fixed in 6.10.4 LTS candidate).
+
+125. [One Hundred Twenty-Five Token Thefts, One Missing Control](onepassword-stolen-github-cli-token-dpop-analysis.md)
+    — 1Password's November 2026 breach (root-cause
+    report 2026-12-17): a fake-interview implant
+    pivoted over SSH to a corporate Linux device and
+    stole the developer's GitHub CLI OAuth token,
+    replayed off-device to clone private repositories
+    and tag a malicious release that reached
+    production for 24 minutes; US account records
+    downloaded, no vault data accessed. Entry #15's
+    shape at a password manager — and the same week
+    GitHub CLI made expiring tokens the default,
+    which bounds a leaked token but not a stolen
+    access/refresh pair.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
