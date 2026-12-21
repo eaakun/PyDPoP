@@ -1,4 +1,4 @@
-# One Hundred Twenty-Five Token Thefts, One Missing Control — series index
+# One Hundred Twenty-Nine Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -1042,6 +1042,54 @@ next theft a non-event.
     GitHub CLI made expiring tokens the default,
     which bounds a leaked token but not a stolen
     access/refresh pair.
+
+126. [One Hundred Twenty-Six Token Thefts, One Missing Control](quay-token-scope-builder-jwt-realm-dpop-analysis.md)
+    — Red Hat Quay, four token-binding failures in one
+    registry (RHSA errata 2026-12-19): a read-only OAuth
+    token exchanges for a full-rights v1 grant and can
+    set the account password (CVE-2026-125930, HIGH 8.1);
+    the OAuth authorization endpoint never compares
+    requested scope with the authorizing credential's
+    scopes (CVE-2026-125931, HIGH 8.1); quay-builder
+    logs its registration JWT verbatim for anyone with
+    log access to replay (CVE-2026-85461, HIGH 7.5); and
+    the proxy-cache/mirror workers follow an upstream's
+    `WWW-Authenticate` realm URL without boundary checks,
+    disclosing stored registry credentials
+    (CVE-2026-85472, HIGH 8.6).
+
+127. [One Hundred Twenty-Seven Token Thefts, One Missing Control](snipe-it-pagination-bearer-leak-dpop-analysis.md)
+    — Snipe-IT 8.8.0's sync adapters followed a next-page
+    URL from the remote response body without
+    re-validation, auth header still attached: a hostile
+    upstream collects the configured credential at an
+    arbitrary host — for the Intune adapter, a live
+    Microsoft Graph OAuth token usable across the
+    customer's tenant (CVE-2026-156143, HIGH 7.0 v4.0,
+    GHSA-cf4m-f928-928g; fixed in 8.8.1). The base URL
+    was validated at configuration time; the second hop
+    never was.
+
+128. [One Hundred Twenty-Eight Token Thefts, One Missing Control](tornado-oauth-callback-host-header-dpop-analysis.md)
+    — Tornado's OAuth 1.0a helpers built the callback URL
+    from the request `Host` header and signed it into the
+    request token: a forged-Host login sends the verifier
+    to the attacker, who completes the callback as the
+    victim (CVE-2026-156148, HIGH 7.6 v4.0,
+    GHSA-qg25-9j46-q7p4; fixed in 6.6.2). OAuth 2 mixins
+    unaffected; the boundary is stated plainly — DPoP
+    would not have saved an OAuth 1.0a flow, binding the
+    callback to configuration would.
+
+129. [One Hundred Twenty-Nine Token Thefts, One Missing Control](avideo-presence-broadcast-login-token-dpop-analysis.md)
+    — AVideo's YPTSocket presence broadcast sent every
+    anonymous client the full page URL of every logged-in
+    user, including the 7-day `_user_hash_` login
+    credential in app/webview URLs, replayable as the
+    victim — administrators included (CVE-2026-156045,
+    HIGH 7.6 v4.0, GHSA-8372-493j-w5px; fixed in
+    29.11.0). The server automated the theft, on a timer,
+    to everyone listening.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
