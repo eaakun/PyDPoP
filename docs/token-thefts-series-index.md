@@ -1,4 +1,4 @@
-# One Hundred Twenty-Nine Token Thefts, One Missing Control — series index
+# One Hundred Thirty-Four Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -1090,6 +1090,50 @@ next theft a non-event.
     HIGH 7.6 v4.0, GHSA-8372-493j-w5px; fixed in
     29.11.0). The server automated the theft, on a timer,
     to everyone listening.
+
+130. [One Hundred Thirty Token Thefts, One Missing Control](teable-default-jwt-secret-forgery-dpop-analysis.md)
+    — Teable self-hosted signed and verified JWTs with
+    a built-in secret from its public source whenever
+    no secret was configured, and its Docker example
+    shipped that way: anyone who knows a user or base
+    ID mints an admin token offline
+    (CVE-2026-70625, CRITICAL 9.2 v4.0). A log warning
+    is not a control.
+
+131. [One Hundred Thirty-One Token Thefts, One Missing Control](quay-bridge-operator-tls-token-capture-dpop-analysis.md)
+    — quay-bridge-operator hard-coded TLS certificate
+    verification off while carrying a Quay superuser
+    token, even when configured to enforce secure
+    connections: network interposition captures full
+    registry admin (CVE-2026-85465, HIGH 7.4). The
+    sequel to #126, taken off the wire.
+
+132. [One Hundred Thirty-Two Token Thefts, One Missing Control](axios-proxy-env-token-interception-dpop-analysis.md)
+    — axios read proxy environment variables through
+    the prototype chain, so a polluted
+    `Object.prototype.HTTP_PROXY` routes outbound
+    requests — `Authorization` and `Cookie` included
+    — through an attacker's proxy
+    (GHSA-vwp8-gcp6-rrjw / CVE-2026-144328, HIGH;
+    fixed in 1.22.0 / 0.36.0). Defaults are decisions.
+
+133. [One Hundred Thirty-Three Token Thefts, One Missing Control](unstract-default-internal-key-tenant-dpop-analysis.md)
+    — Unstract's shipped default internal API key
+    authenticated the whole `/internal/` API while
+    the tenant came from a caller-supplied header:
+    one published string, every organisation
+    (CVE-2026-156184; fixed in 0.207.0). A shared
+    secret plus a caller-asserted identity is
+    authentication theater.
+
+134. [One Hundred Thirty-Four Token Thefts, One Missing Control](daptin-forged-jwt-cache-dpop-analysis.md)
+    — Daptin's unauthenticated Olric cache could bind
+    non-loopback by default, and forged `jwt` entries
+    planted in it were accepted without signature
+    validation: the attacker writes the verifier's
+    verdict (CVE-2026-156554, CRITICAL 9.8; fixed in
+    0.13.85). A cache that answers auth questions is
+    part of the auth system.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
