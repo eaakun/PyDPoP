@@ -1,4 +1,4 @@
-# One Hundred Thirty-Four Token Thefts, One Missing Control — series index
+# One Hundred Thirty-Nine Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -1134,6 +1134,46 @@ next theft a non-event.
     verdict (CVE-2026-156554, CRITICAL 9.8; fixed in
     0.13.85). A cache that answers auth questions is
     part of the auth system.
+
+135. [One Hundred Thirty-Five Token Thefts, One Missing Control](rhoai-serviceaccount-token-misdelivery-dpop-analysis.md)
+    — Red Hat OpenShift AI's `odh-model-controller`
+    sent its Service Account bearer token to a URL
+    a namespace `edit` user controlled, escalating
+    to cluster-admin (CVE-2026-11599, CRITICAL 9.9;
+    RHSA-2026:121471, fixed in 2.25.15). Whoever
+    chooses the destination receives the credential.
+
+136. [One Hundred Thirty-Six Token Thefts, One Missing Control](fastify-jwt-verify-callback-forgery-dpop-analysis.md)
+    — @fastify/jwt's callback verify answered
+    success before verification completed when the
+    key was a function: forged, unsigned and expired
+    tokens all passed (GHSA-c76c-2mq5-6g7m /
+    CVE-2026-157213, HIGH 8.1; fixed in 10.2.10).
+    The verdict was read from an empty envelope.
+
+137. [One Hundred Thirty-Seven Token Thefts, One Missing Control](perforce-has-sample-saml-key-forgery-dpop-analysis.md)
+    — Perforce Helix Authentication Service signed
+    SAML assertions with the publicly available
+    sample private key by default, so anyone could
+    forge identity for every relying application
+    (CVE-2026-149110, CRITICAL 9.3; 2026.2
+    unaffected). The trust anchor itself was public.
+
+138. [One Hundred Thirty-Eight Token Thefts, One Missing Control](busybox-httpd-proxy-header-credential-interception-dpop-analysis.md)
+    — BusyBox httpd turned a `Proxy:` request header
+    into `HTTP_PROXY` for CGI scripts, routing
+    credentialed outbound requests through an
+    attacker's proxy (CVE-2026-157324, HIGH 8.3
+    CVSS 4.0; no fixed release named yet). Httpoxy,
+    a decade on.
+
+139. [One Hundred Thirty-Nine Token Thefts, One Missing Control](posit-workbench-session-rpc-secret-dpop-analysis.md)
+    — Posit Workbench placed its server-wide session
+    RPC secret in every user's process, and the
+    secret authorized calls as any other user
+    (CVE-2026-152292, HIGH 8.7; fixed in 2026.12,
+    rotation required). One shared string, every
+    identity.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
