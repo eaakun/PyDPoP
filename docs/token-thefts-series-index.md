@@ -1,4 +1,4 @@
-# One Hundred Thirty-Nine Token Thefts, One Missing Control — series index
+# One Hundred Forty-Four Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -1174,6 +1174,46 @@ next theft a non-event.
     (CVE-2026-152292, HIGH 8.7; fixed in 2026.12,
     rotation required). One shared string, every
     identity.
+
+140. [One Hundred Forty Token Thefts, One Missing Control](dlt-pagination-bearer-leak-dpop-analysis.md)
+    — dlt's REST paginator followed unvalidated
+    `next` URLs and re-applied bearer/API-key/basic
+    credentials to whatever host they named
+    (CVE-2026-158900, HIGH 8.2; no fixed version
+    named). Pagination is where clients stop
+    reviewing where credentials go.
+
+141. [One Hundred Forty-One Token Thefts, One Missing Control](lemonldap-token-type-confusion-dpop-analysis.md)
+    — LemonLDAP::NG accepted authorization codes
+    and refresh tokens as access tokens, plus a
+    PKCE parameter bypass, predictable one-time
+    tokens, and second-factor token replay
+    (CVE-2026-156979 and batch; fixed in
+    2.16.11/2.21.7/2.24.0). The string existed, so
+    it was believed.
+
+142. [One Hundred Forty-Two Token Thefts, One Missing Control](contextforge-unsigned-identity-claims-dpop-analysis.md)
+    — IBM ContextForge MCP Gateway signed only the
+    user ID and email in propagated identity
+    claims, leaving roles and admin flags unsigned
+    and replayable indefinitely (CVE-2026-130570,
+    HIGH 7.4; fixed in 1.1.2). A bearer token
+    calling itself a header.
+
+143. [One Hundred Forty-Three Token Thefts, One Missing Control](openwebui-verify-connection-session-token-dpop-analysis.md)
+    — Open WebUI's Verify Connection sent the
+    user's session token to the configured tool
+    server even with "No authentication" selected
+    (CVE-2026-154674, MEDIUM 6.8; fixed in 0.12.4).
+    The third mechanism, the same payload.
+
+144. [One Hundred Forty-Four Token Thefts, One Missing Control](platypush-plaintext-session-token-replay-dpop-analysis.md)
+    — Platypush path traversal read `main.db`,
+    whose plaintext long-lived session tokens
+    replayed straight to `shell.exec`
+    (CVE-2026-159153, CRITICAL 9.8 NVD / HIGH 8.1
+    advisory; fixed in 1.4.2). What you store
+    should not be what you accept.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
