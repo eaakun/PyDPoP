@@ -1,4 +1,4 @@
-# One Hundred Forty-Four Token Thefts, One Missing Control — series index
+# One Hundred Forty-Nine Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -1214,6 +1214,50 @@ next theft a non-event.
     (CVE-2026-159153, CRITICAL 9.8 NVD / HIGH 8.1
     advisory; fixed in 1.4.2). What you store
     should not be what you accept.
+
+145. [One Hundred Forty-Five Token Thefts, One Missing Control](forgejo-pull-request-target-secrets-dpop-analysis.md)
+    — Forgejo let a pull request name an unintended
+    reference as its base branch, running attacker
+    workflows under `pull_request_target` with
+    repository secrets, exploited in the wild
+    (CVE-2026-159194, CRITICAL 9.9; fixed in
+    15.0.15/17.0.5). The trigger string was the
+    credential.
+
+146. [One Hundred Forty-Six Token Thefts, One Missing Control](argocd-credential-identity-batch-dpop-analysis.md)
+    — Argo CD batch: forged Bitbucket webhooks
+    harvested stored repository credentials,
+    plaintext Dex/OIDC secrets sat world-readable,
+    client identity headers were forwarded as
+    assertions, and cluster credentials rode in
+    ApplicationSet annotations (CVE-2026-159574,
+    CVE-2026-159575, CVE-2026-159571,
+    CVE-2026-159579). Strings believed because of
+    where they sat.
+
+147. [One Hundred Forty-Seven Token Thefts, One Missing Control](quarkus-mcp-notification-session-hijack-dpop-analysis.md)
+    — Quarkus MCP extension notification streams
+    used predictable sequential identifiers with no
+    ownership validation, so an authenticated user
+    could intercept or terminate another's stream
+    (CVE-2026-157950, HIGH 8.8). A session ID
+    treated as a capability.
+
+148. [One Hundred Forty-Eight Token Thefts, One Missing Control](netskope-jwt-claims-certificate-dpop-analysis.md)
+    — Netskope Private Access enrollment did not
+    validate JWT claims against the requested
+    user, letting one user's token obtain another's
+    certificates and tunnels (CVE-2026-155451,
+    HIGH 8.3; fixed in R143). A bearer string
+    laundered into a durable identity.
+
+149. [One Hundred Forty-Nine Token Thefts, One Missing Control](aimeos-stolen-token-password-reset-dpop-analysis.md)
+    — Aimeos password change/reset left sessions
+    and Sanctum tokens alive, including indefinite
+    admin access to its MCP server
+    (CVE-2026-159156, HIGH 7.6; fixed in
+    2026.10.4). The recovery ceremony changed
+    nothing the attacker held.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
