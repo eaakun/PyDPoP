@@ -1,4 +1,4 @@
-# One Hundred Forty-Nine Token Thefts, One Missing Control — series index
+# One Hundred Fifty-Five Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -1258,6 +1258,57 @@ next theft a non-event.
     (CVE-2026-159156, HIGH 7.6; fixed in
     2026.10.4). The recovery ceremony changed
     nothing the attacker held.
+
+150. [One Hundred Fifty Token Thefts, One Missing Control](mcp-git-credential-error-leak-dpop-analysis.md)
+    — the official git MCP server returned raw git
+    error strings to the tool caller, leaking
+    credentials embedded in remote URLs into client
+    and model context (GHSA-wmqp-mjqx-wrvr, HIGH;
+    patched in 2026.12.25). The error message is a
+    credential channel.
+
+151. [One Hundred Fifty-One Token Thefts, One Missing Control](huginn-session-oauth-token-dpop-analysis.md)
+    — Huginn recorded Cookie/Authorization headers
+    into webhook event payloads, capturing admin
+    session cookies, and let users pre-claim
+    nonexistent Service IDs to inherit a victim's
+    OAuth token later (CVE-2026-159645,
+    CVE-2026-159647; fixed in 2026.12.25). One flaw
+    steals the string, the other pre-positions a
+    claim on it.
+
+152. [One Hundred Fifty-Two Token Thefts, One Missing Control](vestel-cognito-home-takeover-dpop-analysis.md)
+    — Vestel Smart Life trusted a client-writable
+    Cognito attribute as the user-to-home binding,
+    letting an attacker take over another
+    customer's home and obtain authorization codes
+    for third-party integrations (CVE-2026-143802,
+    CRITICAL 9.3). Legitimate tokens, issued to the
+    wrong principal.
+
+153. [One Hundred Fifty-Three Token Thefts, One Missing Control](swing-music-pairing-code-token-dpop-analysis.md)
+    — Swing Music's permissive CORS and missing
+    CSRF protection let a same-site origin fetch a
+    pairing code from a signed-in browser and
+    redeem it for the user's tokens
+    (CVE-2026-159641, HIGH 7.6; fixed in 3.1.0).
+    The issuance ceremony, split across two trust
+    contexts.
+
+154. [One Hundred Fifty-Four Token Thefts, One Missing Control](aviwest-streamhub-forged-jwt-dpop-analysis.md)
+    — Aviwest Streamhub shipped a hardcoded value
+    usable to forge admin JWTs (CVE-2026-150062,
+    CRITICAL 9.8). No theft needed when the minting
+    secret ships with the product.
+
+155. [One Hundred Fifty-Five Token Thefts, One Missing Control](pagescms-installation-token-dpop-analysis.md)
+    — Pages CMS spent its GitHub App installation
+    token after checking only that a caller had a
+    linked GitHub username, letting collaborators
+    widen their own permissions and dispatch
+    arbitrary workflows (CVE-2026-159691,
+    CVE-2026-159689; fixed in 3.0.0). A powerful
+    bearer string, spent on a name.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
