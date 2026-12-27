@@ -1,5 +1,7 @@
 # One Hundred Thirty-Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 BusyBox httpd, CVE-2026-157324, published
@@ -64,3 +66,7 @@ reported in the sources checked.
   scripts; attack complexity high in the CVSS
   vector for exactly these reasons.
 - Non-Python project: analysis only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

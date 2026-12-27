@@ -1,5 +1,7 @@
 # Thirty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Two CRITICAL 9.8s, published on the same day, with the same
@@ -83,3 +85,7 @@ series is the count: ten forgery occurrences, and the lesson
 has not changed since #8 — a hardcoded signing key is not a
 secret, and a bearer token signed with a public key is a
 permission slip anyone can print.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

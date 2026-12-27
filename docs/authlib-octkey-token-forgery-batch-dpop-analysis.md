@@ -1,5 +1,7 @@
 # Seventeen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 On 2026-10-22, Authlib — the mainstream OAuth/OIDC library for Python,
@@ -56,3 +58,7 @@ pydpop implements.
 - No new issue/PR filed against Authlib: everything is already fixed
   (1.9.0/1.9.1), and the #315 follow-up line is already being watched
   by the feedback loop. This analysis does not disturb lepture.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

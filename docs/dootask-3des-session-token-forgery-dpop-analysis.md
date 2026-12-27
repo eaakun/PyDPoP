@@ -1,5 +1,7 @@
 # Eighty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 DooTask — a team collaboration and task-management
@@ -135,3 +137,7 @@ string offline, has no such key.
 - No new issue or report was filed against DooTask for this
   piece: issue #316 and the CVE are published. This
   analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

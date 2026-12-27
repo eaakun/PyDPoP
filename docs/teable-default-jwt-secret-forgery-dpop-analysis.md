@@ -1,5 +1,7 @@
 # One Hundred Thirty Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Teable self-hosted 1.7.0 through 1.10.0, including the
@@ -70,3 +72,7 @@ proof-of-possession check refuses to accept.
   attacker needs a valid user ID or base ID.
 - No exploitation is reported in the sources checked;
   no fixed version named as of 2026-12-22.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

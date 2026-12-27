@@ -1,5 +1,7 @@
 # Seventy-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 dotCMS — the open-source Java headless CMS — let an
@@ -106,3 +108,7 @@ why it is in the series and the WebDAV item is not.
 - No new issue or report was filed against dotCMS for this
   piece: the advisory is published and the fix has shipped.
   This analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

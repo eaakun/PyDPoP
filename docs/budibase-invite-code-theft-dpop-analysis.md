@@ -1,5 +1,7 @@
 # Sixty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Budibase before 4.0.0 lets any non-admin Creator or app-scoped
@@ -53,3 +55,7 @@ the general form of it.
   disclosure (CVE-2026-137497) — both recorded in the watch log;
   neither is DPoP-shaped (issuance logic and static credentials),
   and neither is in this entry.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

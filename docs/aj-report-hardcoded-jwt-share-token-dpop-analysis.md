@@ -1,5 +1,7 @@
 # Twenty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-120209, AJ-Report through 1.7.1** (CRITICAL 9.8 CVSS 3.1 /
@@ -43,3 +45,7 @@ afterwards.
 
 AJ-Report is a Java project; per the series' rule, this is analysis
 only, no pydpop plug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

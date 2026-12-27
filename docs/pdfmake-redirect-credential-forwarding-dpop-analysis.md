@@ -1,5 +1,7 @@
 # One Hundred Twenty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 pdfmake 0.3.8 through 0.3.16, disclosed 2026-12-18
@@ -67,3 +69,7 @@ opportunity.
 - No exploitation is reported in the records checked;
   no fixed release named as of 2026-12-19, only the
   patch commit.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # Twenty-Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Two MCP clients, one missing check, published the same day
@@ -52,3 +54,7 @@ never trust a server's self-description of the resource.
 
 Both clients are Go projects; per the series' rule, this is
 analysis only, no pydpop plug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

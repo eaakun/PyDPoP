@@ -1,5 +1,7 @@
 # Six Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 mcp-remote is the bridge half the MCP world quietly depends on: Claude Desktop and other stdio-only clients use it to talk to remote MCP servers. Version 0.8.0 through 0.14.3 (1,624 stars, punkpeye/mcp-remote) shipped a flaw in its device-code OAuth flow — CVE-2026-108716, published October 11, 2026, Medium 5.3.
 
 The bug: `authorizeWithDeviceCode` never enforces HTTPS. When the discovered device-authorization and token endpoints are non-loopback plain-HTTP URLs, the client sends its client secret and receives the issued access and refresh tokens over the wire in cleartext. Any on-path network attacker — a rogue proxy, a compromised middlebox, anyone on the same hostile network segment — can sit there and collect them: client secret plus live tokens, no exploit chain required. The vulnerable code is in `client-credentials.ts` and `device-authorization.ts`; VulnCheck published an advisory the same day.
@@ -20,3 +22,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 - VulnCheck advisory "mcp-remote 0.8.0 through 0.14.3 cleartext credential transmission via device code OAuth grant": https://www.vulncheck.com/advisories/mcp-remote-0.8.0-through-0.14.3-cleartext-credential-transmission-via-device-code-oauth-grant
 - Technical writeup (hackmd.io/@haind03, "punkpeye-mcp-remote-device-code-cleartext-oauth-transport"): https://hackmd.io/@haind03/punkpeye-mcp-remote-device-code-cleartext-oauth-transport
 - mcp-remote repo: https://github.com/punkpeye/mcp-remote
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # One Hundred Twenty-Six Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Red Hat Quay, disclosed 2026-12-19/20 in RHSA errata
@@ -105,3 +107,7 @@ weakest copy of it defines the security of the account.
 - No exploitation is reported in the Red Hat records
   checked; both scope CVEs were discovered by Dave
   O'Connor (Red Hat).
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

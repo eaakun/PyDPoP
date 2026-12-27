@@ -1,5 +1,7 @@
 # One Hundred Forty Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 dlt, CVE-2026-158900, published 2026-12-23
@@ -63,3 +65,7 @@ No exploitation is reported in the sources checked.
   sender-bound tokens (e.g. via pydpop) make this
   class of misdelivery inert; static keys remain
   exactly as exposed as before.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

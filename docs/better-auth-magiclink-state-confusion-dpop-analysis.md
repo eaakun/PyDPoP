@@ -1,5 +1,7 @@
 # Sixteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-114607** (CRITICAL, CVSS 9.1, published 2026-10-22) in
@@ -49,3 +51,7 @@ server authenticates a string, not a holder.
   protocol isolation first, DPoP as defense-in-depth.
 - better-auth is a JavaScript project; pydpop is Python. No product
   plug — "shape of the fix" narrative only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

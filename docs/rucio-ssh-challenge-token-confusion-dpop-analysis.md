@@ -1,5 +1,7 @@
 # Forty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **Rucio**, 1.14.0 until 35.9.1, 38.6.1, 40.4.2, and 41.1.1 —
@@ -63,3 +65,7 @@ analysis only. What the case gives the series is the
 distinction: a token that was never issued as an auth token is
 not the attacker's token, and a verifier that cannot tell its
 token types apart will accept anything that fits the table.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

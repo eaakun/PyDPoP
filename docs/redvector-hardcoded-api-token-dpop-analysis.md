@@ -1,5 +1,7 @@
 # Fifty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 RedVector before 8.1.0 ships a **hard-coded default API bearer token
@@ -49,3 +51,7 @@ makes every secret of this shape unstealable.
 - The token is a RedVector API token, not an OAuth access token — the angle
   is sender-bound issuance as the shape of the fix, not a pydpop plug.
   RedVector is Python, so the "shape of the fix" narrative applies directly.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

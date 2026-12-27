@@ -1,5 +1,7 @@
 # Fifty-Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Gogs, the self-hosted Git service, does not regenerate the session ID
@@ -42,3 +44,7 @@ a non-event.
 - DPoP does not fix the rotation bug itself; it makes a fixed
   identifier unredeemable by anyone except the holder who logged in
   with it.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

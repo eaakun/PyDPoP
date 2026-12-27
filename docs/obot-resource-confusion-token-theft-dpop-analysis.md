@@ -1,5 +1,7 @@
 # Forty-Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **Obot**, 0.26.0 through before 0.27.0 —
@@ -73,3 +75,7 @@ fix is endpoint validation, not sender binding. It shares
 the 0.27.0 release and the same root cause — metadata taken
 on trust — which is why the two advisories belong in one
 breath even though only one of them is DPoP-shaped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

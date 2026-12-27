@@ -1,5 +1,7 @@
 # Ninety-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 SkillTree — the NSA's open-source micro-learning
@@ -72,3 +74,7 @@ issuance bug like this is a takeover or a curiosity.
 - No new issue or report was filed against SkillTree for
   this piece: the advisory is published and the patch is
   shipped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

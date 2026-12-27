@@ -1,5 +1,7 @@
 # Twenty-Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-105769, kaniko before 1.25.20** (CRITICAL 9.3, CVSS
@@ -50,3 +52,7 @@ DPoP is the depth.
 
 kaniko is a Go project; per the series' rule, this is analysis
 only, no pydpop plug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

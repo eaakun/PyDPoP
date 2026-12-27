@@ -4,6 +4,8 @@ RFC 9449 DPoP (Demonstrating Proof of Possession) for Python — proof generatio
 
 **Why does this exist?** It's 2026 and Python still has no production-ready DPoP library. Authlib's [DPoP issue](https://github.com/lepture/authlib/issues/315) has been open since 2021. Every Python shop rolling OAuth 2.1 / MCP servers with sender-constrained tokens is hand-rolling proofs or skipping DPoP entirely. This fills that gap.
 
+*Part of [01010101.ai](https://01010101.ai) — identity-domain evidence and technical archive. Incident evidence: [the token-thefts series](docs/token-thefts-series-index.md).*
+
 ## Quickstart
 
 ```python

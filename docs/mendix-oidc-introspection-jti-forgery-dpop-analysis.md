@@ -1,5 +1,7 @@
 # Sixty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 You don't even need to steal the token — steal its serial number
@@ -70,3 +72,7 @@ checks the wrong thing a non-event.
 - No new issue or PR was filed for this piece: Siemens already
   fixed the module in V4.3.0 / V6.0.0, and there is nothing to
   contribute upstream. This analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

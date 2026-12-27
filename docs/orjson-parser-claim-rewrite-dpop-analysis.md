@@ -1,5 +1,7 @@
 # One Hundred Nineteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 orjson, the fast JSON library downloaded roughly
@@ -72,3 +74,7 @@ orjson must migrate regardless of sender-constraining.
 DPoP answers "who may present this token"; it assumes
 the verifier can read. This week, for a large slice of
 the Python ecosystem, that assumption was the bug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

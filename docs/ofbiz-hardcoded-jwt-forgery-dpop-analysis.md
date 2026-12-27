@@ -1,5 +1,7 @@
 # Thirty Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-105330, Apache OFBiz 24.09.06 / 24.09.07** (CWE-321,
@@ -49,3 +51,7 @@ forged string is worth anything afterwards.
 
 OFBiz is a Java project; per the series' rule, this is analysis
 only, no pydpop plug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

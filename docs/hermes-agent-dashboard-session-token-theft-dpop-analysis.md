@@ -1,5 +1,7 @@
 # Sixty-Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 NousResearch's Hermes Agent — "the agent that grows with you",
@@ -74,3 +76,7 @@ then make the credential unusable to anyone else.
 - No new issue or report was filed against NousResearch for this
   piece: the fix is shipped and the CVE is published. This
   analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # One Hundred Fifty-Six Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 authentik, CVE-2026-160087, published 2026-12-26
@@ -56,3 +58,7 @@ reported in the sources checked.
   CRITICAL 9.4.
 - Python project: analysis in the series' usual
   form; fixed in 2026.5.9 and 2026.8.7.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

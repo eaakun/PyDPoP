@@ -1,5 +1,7 @@
 # One Hundred Eighteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Wren:AM (through 15.3.1), disclosed 2026-12-17
@@ -75,3 +77,7 @@ being load-bearing.
   the crafted link; the default cookie mode needs no
   other precondition.
 - No exploitation is reported in the records checked.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

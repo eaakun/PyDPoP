@@ -1,5 +1,7 @@
 # Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 Open WebUI is the self-hosted ChatGPT-style interface a large share of the local-AI world runs in front of Ollama — including teams who chose it precisely to keep proprietary chats off third-party servers. On September 27–28 it published a batch of security advisories, all fixed in 0.11.4. The worst of them is GHSA-vpq8-f445-hcq7: High, CVSS 8.1, affecting every version from 0.7.0 up.
 
 The bug: the community-stats feature's message listener never checked `event.origin`. Any website visited by a signed-in user — in the same browser — could open Open WebUI in a popup and receive that user's session token. No attacker account needed, no admin action. The token grants full API access as the victim: private chats, everything the role can do. And because the attack runs entirely in the user's own browser, keeping the server on the LAN or behind a VPN doesn't help.
@@ -20,3 +22,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 
 - GHSA-vpq8-f445-hcq7 (Open WebUI): https://github.com/open-webui/open-webui/security/advisories/GHSA-vpq8-f445-hcq7
 - "Open WebUI before 0.11.4…" writeup, 2026-10-11 (checked its claims against the advisory on 2026-10-11): https://dev.to/munimv2/open-webui-before-0114-any-website-you-visit-could-take-your-session-token-and-your-scanner-30dd
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

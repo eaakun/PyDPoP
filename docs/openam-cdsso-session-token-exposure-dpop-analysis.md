@@ -1,5 +1,7 @@
 # Twenty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-45049** (HIGH 8.3, NVD-published 2026-10-29,
@@ -48,3 +50,7 @@ binding configuration. What generalizes is the control: a credential
 that works from anywhere, presented by anyone, is a string waiting to
 be copied — and binding it to its holder or its host is what turns
 the next theft into a non-event.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

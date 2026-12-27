@@ -1,5 +1,7 @@
 # One Hundred Twelve Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Apache Grails Spring Security REST plugin, disclosed
@@ -64,3 +66,7 @@ minted offline by strangers.
 - No exploitation is reported in the records checked.
 - Sibling disclosure the same day, CVE-2026-129108
   (OAuth callback token delivery), is series #110.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

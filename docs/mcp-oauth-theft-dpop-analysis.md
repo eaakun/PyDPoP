@@ -1,5 +1,7 @@
 # The MCP OAuth Credential Theft, and the DPoP Backstop Nobody Mentions
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 On September 28, the MCP Python SDK maintainers published a GitHub security advisory for a high-severity OAuth flaw, found by Cycode's researcher (reported late July, fixed mid-September). A malicious or compromised MCP server could steal a client's OAuth credentials — client secret, authorization code, even the PKCE verifier — with the victim seeing nothing but a genuine login page before the server "failed." CVE-2026-104850, covering the same flaw class in the TypeScript SDK, was published October 6. CVSS 7.5 for unattended (machine-to-machine) flows, 6.5 for interactive sign-in. No in-the-wild exploitation has been reported.
 
 ## How the theft works
@@ -38,3 +40,7 @@ One day after this analysis was written, Splunk published advisory SVD-2026-1004
 - CVE-2026-104850 (TypeScript SDK): https://nvd.nist.gov/vuln/detail/CVE-2026-104850
 - Advisory summary (Python SDK, Sept 28): https://www.isec.news/2026/09/29/mcp-python-sdk-oauth-credential-theft/
 - Attack mechanics: https://expertinsights.com/news/python-sdk-flaw-lets-rogue-mcp-servers-hijack-oauth-accounts
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

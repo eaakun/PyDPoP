@@ -1,5 +1,7 @@
 # Fifty-Four Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Apache JSPWiki 2.10 through 3.0.0 never replaced the session identifier
@@ -35,3 +37,7 @@ or not.
 - Gating: the attacker must be able to set a session identifier in the
   victim's browser first (the usual fixation precondition); the CVE
   itself is silent on the delivery channel.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

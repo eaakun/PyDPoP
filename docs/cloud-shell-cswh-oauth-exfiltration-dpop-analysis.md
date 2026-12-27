@@ -1,5 +1,7 @@
 # Fourteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Google Cloud Platform's Cloud Shell disclosed **CVE-2026-85267**
@@ -43,3 +45,7 @@ Google Cloud Shell is the highest-profile bearer-string casualty so far.
   time while the victim's page holds it open. Say both.
 - No CVSS on the NVD record; do not invent one. Impact is described by
   the vendor as session hijack + OAuth access-token exfiltration.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

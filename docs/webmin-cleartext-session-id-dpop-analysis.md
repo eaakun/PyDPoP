@@ -1,5 +1,7 @@
 # Fifty-Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Webmin through 2.670 sends its cluster RPC traffic over raw TCP **despite
@@ -42,3 +44,7 @@ it, because the proof key never crossed the wire with it.
 - Gating: the attacker needs a network position on the cluster RPC path
   and a deployment with cluster RPC in use — the same network-observer
   gating as #33.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

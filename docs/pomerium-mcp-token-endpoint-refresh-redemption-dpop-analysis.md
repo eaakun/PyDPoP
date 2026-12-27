@@ -1,5 +1,7 @@
 # Forty-Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **Pomerium**, 0.30.0 through before 0.34.0 —
@@ -68,3 +70,7 @@ needs its own fix. What DPoP changes is the value of
 the intercepted string: a refresh token that only its
 holder can redeem is a string the interceptor cannot
 spend.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

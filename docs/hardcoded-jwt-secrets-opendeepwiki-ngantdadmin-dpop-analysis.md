@@ -1,5 +1,7 @@
 # Twenty-Six Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Two hardcoded-JWT-secret forgeries, published the same day
@@ -59,3 +61,7 @@ different jobs, and both have to happen.
 Both projects are non-Python (OpenDeepWiki .NET, ng-antd-admin
 Angular + NestJS); per the series' rule, this is analysis only, no
 pydpop plug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

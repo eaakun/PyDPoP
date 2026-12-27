@@ -1,5 +1,7 @@
 # Seventy-Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 ONLYOFFICE Workspace — the self-hosted office suite and
@@ -114,3 +116,7 @@ who minted the string offline, has no such key.
 - No new issue or report was filed against ONLYOFFICE for
   this piece: the CVE is published and the fix is shipped.
   This analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

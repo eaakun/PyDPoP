@@ -1,5 +1,7 @@
 # Forty-Six Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **Xen Orchestra (XO)**, before 6.9.2 and 6.10.1 — CVE-2026-133469,
@@ -70,3 +72,7 @@ treat the worst case as the case. Upgrade to 6.9.2 or
 6.10.1, and rotate every token the instance holds: any
 token issued before the patch was issued into a world
 where an empty object could claim it.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

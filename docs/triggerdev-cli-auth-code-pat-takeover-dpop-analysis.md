@@ -1,5 +1,7 @@
 # Twenty-Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-114089** (HIGH, CVSS 3.1 8.8,
@@ -52,3 +54,7 @@ control that makes the mis-issued string inert.
   principle — sender-constrained credentials — not a forced fit to the
   OAuth DPoP flow. And Trigger.dev is a TypeScript project, so per the
   series' "雪中送炭" rule this one is analysis only: no pydpop plug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

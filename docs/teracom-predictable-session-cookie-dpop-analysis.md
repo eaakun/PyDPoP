@@ -1,5 +1,7 @@
 # Fifty-Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Teracom TCW122B-CM firmware before 4.07 uses a predictable session
@@ -39,3 +41,7 @@ compute from uptime.
   the identity, because there was nothing behind the string at all.
 - The patch is firmware 4.07, and the cookie needs real entropy; a
   longer counter is the same bug with a longer fuse.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

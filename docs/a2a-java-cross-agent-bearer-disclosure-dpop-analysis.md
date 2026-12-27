@@ -1,5 +1,7 @@
 # One Hundred Twenty Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 The official A2A Java SDK (`a2aproject/a2a-java`),
@@ -86,3 +88,7 @@ every lookup bug an impersonation bug.
   version is named in the advisory text checked on
   2026-12-19.
 - No exploitation is reported in the advisory.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

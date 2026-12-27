@@ -1,5 +1,7 @@
 # Sixty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Fortra's Globalscape EFT uses a predictable pseudo-random number
@@ -59,3 +61,7 @@ tokens.
 - No new issue or report was filed against Fortra for this piece:
   the vendor advisory is already published. This analysis does
   not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

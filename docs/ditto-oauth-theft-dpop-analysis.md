@@ -1,5 +1,7 @@
 # Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 This week gave the ecosystem its third data point.
 
 **Case 3: Eclipse Ditto Explorer (CVE-2026-107503, HIGH, published October 8).** Ditto Explorer 3.6.0–3.9.7 accepted a crafted link that injected an attacker-controlled OIDC authority while auto-SSO was on. The victim logged in at the *real* identity provider, but the authorization code and the PKCE verifier were delivered to the *attacker's* token endpoint. The attacker then redeemed the victim's access and refresh tokens directly; a second variant of the same flaw leaked Bearer and Basic credentials outright.
@@ -20,3 +22,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 - Eclipse Ditto security advisory (GitHub): https://github.com/eclipse-ditto/ditto/security/advisories
 - CVE-2026-104850 (MCP TypeScript SDK): https://nvd.nist.gov/vuln/detail/CVE-2026-104850
 - CVE-2026-76286 (Splunk MCP Server): https://nvd.nist.gov/vuln/detail/CVE-2026-76286
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

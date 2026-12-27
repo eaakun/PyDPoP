@@ -1,5 +1,7 @@
 # Ten Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 Mattermost is the open-source team-chat platform that enterprises deploy when they want Slack without the SaaS. Its October 2026 security update ships MMSA-2026-00758 / CVE-2026-19076, rated MEDIUM (4.4), CWE-863 — and it is the purest illustration yet of this series' thesis.
 
 The bug: the `POST /api/v4/users/login/switch` endpoint — the one that lets a user change their account's authentication type — fails to reject OAuth application sessions. An attacker holding a valid OAuth bearer token for a target user can call it to permanently take over that user's SSO-backed account: set an attacker-controlled password, detach the account from its identity provider. No further interaction, irreversible. The victim's SSO login simply stops working; the attacker's password works. Affected: 11.7.x through 11.10.0; fixed in 11.11.0.
@@ -19,3 +21,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 - CVE-2026-19076 (NVD): https://nvd.nist.gov/vuln/detail/CVE-2026-19076
 - Mattermost security updates (MMSA-2026-00758): https://mattermost.com/security-updates
 - CVE-2026-19600 (NVD): https://nvd.nist.gov/vuln/detail/CVE-2026-19600
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

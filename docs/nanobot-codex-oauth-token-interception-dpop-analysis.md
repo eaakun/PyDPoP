@@ -1,5 +1,7 @@
 # Sixty-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 HKUDS nanobot's OpenAI Codex provider retried authenticated API
@@ -48,3 +50,7 @@ stolen token buys nothing.
   and DPoP cannot bind what the issuer never bound.
 - No exploitation in the wild is reported; the advisory is a
   responsible disclosure by @dajiaohuang.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

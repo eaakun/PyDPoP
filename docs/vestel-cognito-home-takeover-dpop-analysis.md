@@ -1,5 +1,7 @@
 # One Hundred Fifty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Vestel Smart Life, CVE-2026-143802, published
@@ -55,3 +57,7 @@ reported in the sources checked.
   2024-04-15, per the record.
 - Vendor cloud backend: analysis only, no library
   pitch.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

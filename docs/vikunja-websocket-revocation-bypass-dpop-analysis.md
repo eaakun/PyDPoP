@@ -1,5 +1,7 @@
 # Eleven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 Vikunja is the self-hosted kanban and project-management app — Trello you run yourself. Its October 2026 security update ships GHSA-4hv6-xc92-j86g / CVE-2026-111917, rated MEDIUM (6.5), CWE-613, and the CVE's own description names the enabling condition outright: "attackers holding a stolen access token."
 
 The bug: the WebSocket auth handler (`handleAuth` on `/api/v2/ws`) never checks the JWT `sid` claim against the sessions table. An attacker holding a stolen access token can open — or keep — a WebSocket connection after the session was deleted or after TOTP was enrolled. Revocation simply doesn't reach this endpoint. The payoff is a live feed: the attacker keeps receiving the victim's `notification.created` pushes in real time — comments, tasks, project content — indefinitely. Affected: 2.3.0 before 2.7.0; fixed in 2.7.0.
@@ -19,3 +21,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 - CVE-2026-111917 (NVD): https://nvd.nist.gov/vuln/detail/CVE-2026-111917
 - GHSA-4hv6-xc92-j86g (go-vikunja/vikunja security advisory): https://github.com/go-vikunja/vikunja/security/advisories/GHSA-4hv6-xc92-j86g
 - VulnCheck advisory: https://www.vulncheck.com/advisories/vikunja-2.3.0-before-2.7.0-websocket-authentication-ignores-session-revocation
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

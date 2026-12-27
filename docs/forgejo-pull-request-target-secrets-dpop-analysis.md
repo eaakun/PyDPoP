@@ -1,5 +1,7 @@
 # One Hundred Forty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Forgejo, CVE-2026-159194, published 2026-12-24
@@ -69,3 +71,7 @@ as the payload.
   repository secrets reachable from them.
 - Non-Python project: analysis only, no library
   pitch.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

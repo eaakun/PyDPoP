@@ -1,5 +1,7 @@
 # One Hundred Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 External Secrets Operator for Red Hat OpenShift could be
@@ -57,3 +59,7 @@ ExternalSecret resources.
   2026-12-13.
 - No new issue or report was filed for this piece: the
   vendor advisory is published.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

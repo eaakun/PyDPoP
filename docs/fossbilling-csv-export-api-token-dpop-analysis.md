@@ -1,5 +1,7 @@
 # One Hundred Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 FOSSBilling — the open-source billing platform — let a
@@ -65,3 +67,7 @@ upgrading is the cleanup.
 - No new issue or report was filed against FOSSBilling
   for this piece: the advisory is published and the
   patch is shipped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

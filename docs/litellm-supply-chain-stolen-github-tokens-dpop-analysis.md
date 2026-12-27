@@ -1,5 +1,7 @@
 # Fifteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 On 2026-10-21, the `litellm` Python package (~23M weekly downloads per
@@ -66,3 +68,7 @@ bearer strings were indistinguishable from three engineers.
   treated as fully compromised — the payload targets exactly the
   credentials (cloud tokens, keys, cookies) that enable the *next*
   supply-chain attack.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

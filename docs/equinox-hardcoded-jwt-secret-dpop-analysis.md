@@ -1,5 +1,7 @@
 # Fifty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 EduardoPires/EquinoxProject — a .NET DDD sample with 6,785 stars —
@@ -43,3 +45,7 @@ proof.
   became the deployment".
 - DPoP does not fix the hardcoded secret; it neutralizes the
   replayability of any bearer token of this shape. Say so explicitly.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

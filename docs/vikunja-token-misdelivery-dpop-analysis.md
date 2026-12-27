@@ -1,5 +1,7 @@
 # Thirty-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Two CVEs in one Vikunja security release, published 2026-11-08, both fixed
@@ -62,3 +64,7 @@ Vikunja is a Go project, and this is its second appearance in the series
 keeps re-learning, one endpoint at a time, that the token string is
 treated as the identity. Per the series' rule, this is analysis only, no
 pydpop plug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

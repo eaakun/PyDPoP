@@ -1,5 +1,7 @@
 # Fifty-Six Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 GitLab CE/EE 13.7.0 through before 19.4.11 / 19.5.9 / 19.6.2 let an
@@ -39,3 +41,7 @@ does not have — and the stolen cookie stops being an account.
 - The patch is the session-storage fix in 19.4.11 / 19.5.9 / 19.6.2;
   sender binding is the control that makes the next storage bug a
   non-event.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

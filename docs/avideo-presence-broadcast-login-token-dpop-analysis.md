@@ -1,5 +1,7 @@
 # One Hundred Twenty-Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 WWBN AVideo up to 29.10.0 (fixed in 29.11.0),
@@ -82,3 +84,7 @@ identity leak waiting for a listener.
 - No exploitation is reported in the advisory checked;
   disclosure lag is noted honestly — GHSA 2026-12-03,
   NVD 2026-12-20.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

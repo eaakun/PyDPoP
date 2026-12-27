@@ -1,5 +1,7 @@
 # Seventy-Six Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Two clients, one mistake, in the same week: the HTTP library
@@ -129,3 +131,7 @@ and no `WWW-Authenticate` header can hand over.
 - No new issue or report was filed against axios or ORAS for
   this piece: both advisories are published and both fixes have
   shipped. This analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

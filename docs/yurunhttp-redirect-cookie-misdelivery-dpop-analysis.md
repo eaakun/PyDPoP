@@ -1,5 +1,7 @@
 # One Hundred Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 YurunHttp, the PHP HTTP client for Curl and Swoole
@@ -71,3 +73,7 @@ and mature HTTP clients already do.
   an attacker-observed host.
 - No new issue or report was filed against YurunHttp
   for this piece: the fix is shipped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # Sixty-Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Coder's `coder open app` substituted the user's real session token
@@ -57,3 +59,7 @@ the CLI; binding makes the next leak a non-event.
   containing temporary AWS IAM credentials (CVE-2026-137547,
   HIGH 8.1) — recorded in the watch log; static-credential
   disclosure in error text, not DPoP-shaped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

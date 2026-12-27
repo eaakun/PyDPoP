@@ -1,5 +1,7 @@
 # Twelve Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Vanus 0.8.0 through 0.9.0 ships a **hardcoded admin Bearer <redacted> (`vanus-admin`)**
@@ -47,3 +49,7 @@ unstealable.
   replayability of any bearer string of this shape. Say so explicitly.
 - Vanus is Go; pydpop is Python. No product plug — "shape of the fix"
   narrative only, consistent with the mcp-remote #377 approach.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

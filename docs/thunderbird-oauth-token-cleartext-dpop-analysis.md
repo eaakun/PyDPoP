@@ -1,5 +1,7 @@
 # Thirty-Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 The cleartext-theft shape the series has met in libraries and servers
@@ -86,3 +88,7 @@ mainstream end-user client — proof that the bearer-string problem is
 not a library bug or a server misconfiguration, but a property of the
 token format itself, present wherever a client can be made to send
 the string somewhere it should not go.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

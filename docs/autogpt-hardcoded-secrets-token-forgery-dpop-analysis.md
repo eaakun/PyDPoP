@@ -1,5 +1,7 @@
 # Forty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **AutoGPT Platform**, two CVEs published 2026-11-23T23:17Z, one
@@ -78,3 +80,7 @@ for kaniko #105769 — Entra issues plain bearer tokens
 today, and so do most integration providers. Upgrade to
 0.8.0, rotate everything, and stop shipping secrets in
 `.env.default`.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

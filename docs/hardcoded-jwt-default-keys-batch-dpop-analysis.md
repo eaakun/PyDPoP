@@ -1,5 +1,7 @@
 # Sixty-Four Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Eight projects, one default key. Between 2026-11-28 and 2026-11-29,
@@ -109,3 +111,7 @@ closes this door; binding makes the next default key a non-event.
   this piece: all eight were already reported in July, five
   maintainers never answered, and shopizer's fix PR #1109 already
   exists from the reporter. This analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # Thirty-Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Three tokens that walked out the door — one handed over to
@@ -109,3 +111,7 @@ delivery mechanism, updated for the agent era: the token no
 longer needs to be stolen from a victim's browser — the server
 hands it over itself, to a URL the attacker chose, sometimes
 because a prompt told it to.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

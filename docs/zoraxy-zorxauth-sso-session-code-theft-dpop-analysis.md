@@ -1,5 +1,7 @@
 # Seventy Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Zoraxy — the open-source reverse proxy and load balancer
@@ -63,3 +65,7 @@ without the victim's proof key, does not redeem.
 - No new issue or report was filed against Zoraxy for this
   piece: the CVE is published and the vendor's code is public.
   This analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # One Hundred Fifty-Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 OpenSign, CVE-2026-160093, published 2026-12-26
@@ -53,3 +55,7 @@ checked.
   and a target account email.
 - Non-Python project: analysis only, no library
   pitch.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

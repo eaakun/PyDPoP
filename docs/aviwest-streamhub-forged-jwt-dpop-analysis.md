@@ -1,5 +1,7 @@
 # One Hundred Fifty-Four Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Aviwest (Haivision) Streamhub, CVE-2026-150062,
@@ -46,3 +48,7 @@ reported in the sources checked.
   (unauthenticated, low complexity).
 - Broadcast appliance firmware: analysis only, no
   library pitch.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

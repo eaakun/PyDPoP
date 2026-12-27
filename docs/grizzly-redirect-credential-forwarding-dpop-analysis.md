@@ -1,5 +1,7 @@
 # One Hundred Thirteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Eclipse Grizzly Async HTTP Client (AHC,
@@ -73,3 +75,7 @@ them.
 - The CVE record names bearer <redacted> explicitly
   among the exposed credentials; no exploitation is
   reported in the records checked.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

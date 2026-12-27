@@ -1,5 +1,7 @@
 # Twenty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-117532** (CRITICAL, CVSS 3.1 9.8, `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`,
@@ -57,3 +59,7 @@ client's proof key, which the forger never had.
   affected version range are vulnerable, and the code-execution
   escalation applies only outside live mode. This is not "every REDAXO
   instance falls."
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # Eighty-Four Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Feathers — the JavaScript real-time framework — let an
@@ -130,3 +132,7 @@ the fragment — so binding it closes the theft completely.
 - No new issue or report was filed against Feathers for
   this piece: the CVE is published and the fix is shipped.
   This analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

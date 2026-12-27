@@ -1,5 +1,7 @@
 # Nineteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-110975** (HIGH, CVSS 3.1 7.4, `AV:A/AC:L/PR:N/UI:N/S:C/C:H`,
@@ -51,3 +53,7 @@ binding survives the leak.
   it is not an internet-remote grab.
 - Java project; pydpop is Python. No product plug — "shape of the
   fix" narrative only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # One Hundred Seventeen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Stump (before 0.1.15), disclosed 2026-12-17
@@ -63,3 +65,7 @@ spend.
 - Gating: OIDC must be enabled, and the victim must
   open the crafted link and complete sign-in.
 - No exploitation is reported in the records checked.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

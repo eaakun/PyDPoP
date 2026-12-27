@@ -1,5 +1,7 @@
 # Thirty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 A German web host's MCP server became the way into its customers'
@@ -107,3 +109,7 @@ MCP-server token theft with customer impact — 56 projects, eight days
 undetected — and the clearest demonstration yet that the MCP ecosystem's
 next hardening step is not another login check, but tokens that cannot
 be replayed by whoever happens to hold the string.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

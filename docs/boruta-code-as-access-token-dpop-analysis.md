@@ -1,5 +1,7 @@
 # One Hundred Fourteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 boruta, an Elixir OAuth 2.0 / OpenID Connect server
@@ -83,3 +85,7 @@ considerably.
   `redirect_uri`, and PKCE blocks it; the advisory
   rates it lower impact.
 - No exploitation is reported in the records checked.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

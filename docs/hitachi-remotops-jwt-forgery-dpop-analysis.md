@@ -1,5 +1,7 @@
 # Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 Hitachi Vantara is not a startup with a `.env.example` problem — it is an enterprise infrastructure vendor whose storage arrays sit in datacenters that bill by the rack. Its Remot Ops Agent, the remote-management layer for those deployments, shipped CVE-2026-108336, published October 14, 2026, rated CRITICAL (9.1). The vulnerability is CWE-321, use of hard-coded cryptographic key, and the key in question is almost poetic in its wrongness.
 
 The bug: the agent's web interface uses its TLS certificate to sign JWT access tokens — the same certificate that terminates HTTPS is also the signing key for "this user is logged in." And when the appliance runs on its default self-signed certificate, that private key is not a secret at all: it ships with the product, identical on every unhardened deployment. An attacker who knows the default key can mint JWT access tokens at will, bypass login entirely, and walk in as an administrator — configuring the service, pulling logs. (Honest scope, per the advisory: device credentials and customer data are not reachable through this hole. Admin is bad enough.)
@@ -18,3 +20,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 
 - CVE-2026-108336 (NVD): https://nvd.nist.gov/vuln/detail/CVE-2026-108336
 - Hitachi Vantara security advisory (solution 261012131624707): https://knowledge.hitachivantara.com/portal/app/portlets/results/viewsolution.jsp?solutionid=261012131624707&guest=0
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

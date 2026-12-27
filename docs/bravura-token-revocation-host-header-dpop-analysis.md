@@ -1,5 +1,7 @@
 # One Hundred Fifty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Bravura Security Fabric, CVE-2026-145749 and
@@ -54,3 +56,7 @@ exploitation is reported in the sources checked.
   already-obtained session cookie.
 - Non-Python enterprise identity product:
   analysis only, no library pitch.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

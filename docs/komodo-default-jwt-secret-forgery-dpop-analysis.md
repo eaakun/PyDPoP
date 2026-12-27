@@ -1,5 +1,7 @@
 # Eighty Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Komodo — Mogh Tech's self-hosted Docker and server
@@ -144,3 +146,7 @@ copied it off the wire, has no such key.
 - No new issue or report was filed against Komodo for this
   piece: the CVEs are published. This analysis does not
   disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

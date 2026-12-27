@@ -1,5 +1,7 @@
 # Twenty Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-116747** (HIGH, CVSS 3.1 8.1, `AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H`,
@@ -51,3 +53,7 @@ software ships a key for you when you forget to bring one."
   sender-constrained session tokens — not a forced fit to the OAuth
   DPoP flow. And Kener is a TypeScript project, so per the series'
   "雪中送炭" rule this one is analysis only: no pydpop plug.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

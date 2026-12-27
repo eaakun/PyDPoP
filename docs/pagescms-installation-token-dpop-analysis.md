@@ -1,5 +1,7 @@
 # One Hundred Fifty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Pages CMS, CVE-2026-159691 (HIGH 8.6) and
@@ -61,3 +63,7 @@ the sources checked.
   collaborator who links any GitHub account.
 - TypeScript project: analysis only, no library
   pitch.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

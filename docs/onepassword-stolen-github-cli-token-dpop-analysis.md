@@ -1,5 +1,7 @@
 # One Hundred Twenty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 1Password's root-cause report on its November 2026
@@ -120,3 +122,7 @@ regardless of token type.
   2026-12-16) applies to new sign-ins only; existing
   credentials are unchanged until re-login
   (https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/).
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

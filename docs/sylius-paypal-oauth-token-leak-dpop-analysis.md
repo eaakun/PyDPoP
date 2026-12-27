@@ -1,5 +1,7 @@
 # Eighty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 The Sylius PayPal Plugin — the Sylius Core Team's official
@@ -139,3 +141,7 @@ token the attacker cannot present cannot fund it.
   PayPal Plugin for this piece: the advisory and the CVE
   are published, and the fix is shipped. This analysis
   does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

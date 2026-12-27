@@ -1,5 +1,7 @@
 # One Hundred Sixteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Waline (`@waline/vercel` before 1.43.7), disclosed
@@ -68,3 +70,7 @@ identity to a stranger.
   complete OAuth sign-in; the CVSS vector reflects
   the passive user interaction required.
 - No exploitation is reported in the records checked.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

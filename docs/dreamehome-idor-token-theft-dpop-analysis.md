@@ -1,5 +1,7 @@
 # Fifty-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **DreameHome**, three CVEs from one research batch
@@ -92,3 +94,7 @@ unauthenticated break-in. What DPoP changes is the
 value of the credential the API should never have
 issued: a token that only its owner can present is a
 token the IDOR cannot spend.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

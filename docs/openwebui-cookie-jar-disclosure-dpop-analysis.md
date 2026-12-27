@@ -1,5 +1,7 @@
 # Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 Open WebUI is the self-hosted ChatGPT-style interface a large share of the local-AI world runs in front of Ollama — including teams who chose it precisely to keep proprietary chats off third-party servers. Two days ago this series covered its fifth theft: an unchecked `postMessage` origin handing session tokens to any website the victim visited (GHSA-vpq8-f445-hcq7). That analysis mentioned, almost in passing, a sibling issue: session tokens leaking through OAuth-mode connections. It now has its own CVE number — CVE-2026-109292, published October 12, Medium — and it deserves the full treatment, because the failure mode is even more brazen.
 
 The bug: when Open WebUI talks to a third-party server over an OAuth-mode connection — an OpenAI-compatible endpoint, an OpenAPI tool server, a terminal server — it forwards the user's **entire browser cookie jar** with the request. Not the credential that connection needs. Everything. The operator of that destination server can lift the victim's session cookies out of routine traffic and replay them to hijack the account, administrators included. No exploit chain, no phishing, no attacker account: the victim's own configured integration does the exfiltration.
@@ -19,3 +21,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 - CVE-2026-109292 (NVD): https://nvd.nist.gov/vuln/detail/CVE-2026-109292
 - GHSA-gqfh-jxvw-74rp (Open WebUI): https://github.com/open-webui/open-webui/security/advisories/GHSA-gqfh-jxvw-74rp
 - VulnCheck advisory "open-webui 0.6.27 before 0.11.4 session token disclosure via OAuth-mode connections": https://www.vulncheck.com/advisories/open-webui-0.6.27-before-0.11.4-session-token-disclosure-via-oauth-mode-connections
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # Thirty-Six Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 The MongoDB Node.js driver, versions 6.7.0 through 7.8.x —
@@ -69,3 +71,7 @@ the driver. That is also why this one belongs in the series:
 the connection string is becoming the new redirect URI, and the
 lesson is the same — a bearer token that any endpoint can
 collect is a bearer token that any endpoint will.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

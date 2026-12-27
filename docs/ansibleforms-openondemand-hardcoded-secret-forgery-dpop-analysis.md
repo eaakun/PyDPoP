@@ -1,5 +1,7 @@
 # Forty-Four Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Two forgeries published one minute apart, both CRITICAL, both
@@ -90,3 +92,7 @@ count: twelve times now, the secret that signed the token
 was public by design or by arithmetic, and twelve times
 the fix has been "rotate the secret, then make the token
 worthless without its key."
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

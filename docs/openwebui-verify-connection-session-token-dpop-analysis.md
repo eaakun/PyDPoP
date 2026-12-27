@@ -1,5 +1,7 @@
 # One Hundred Forty-Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Open WebUI, CVE-2026-154674 / GHSA-2vmf-h3vc-w64c
@@ -64,3 +66,7 @@ an untrusted server.
   Direct Integrations enabled (0.11.4+); user
   enters the address and clicks Verify.
 - Non-Python project: analysis only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

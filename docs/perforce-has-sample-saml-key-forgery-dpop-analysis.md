@@ -1,5 +1,7 @@
 # One Hundred Thirty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Perforce Helix Authentication Service (HAS),
@@ -58,3 +60,7 @@ reported in the sources checked.
   sample certificate; correctly configured HAS
   installs are not affected.
 - Non-Python project: analysis only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

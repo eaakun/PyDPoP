@@ -1,5 +1,7 @@
 # One Hundred Fifty-Eight Token Thefts, One Missing Control — series index
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
 AI-tooling ecosystem — each checked against primary sources (NVD, vendor advisories) —
@@ -1333,9 +1335,13 @@ next theft a non-event.
     (CVE-2026-160093, CRITICAL 9.3). The proof of
     ownership, planted by the attacker.
 
-Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
-month sent you rotating secrets, the control that makes the next theft a non-event is
-[pydpop](https://github.com/eaakun/PyDPoP) (`pip install pydpop`) — pure-RFC 9449 DPoP
-for Python, with post-quantum hybrid proofs, seven framework integrations, and
-[Keycloak-verified interop](interop-keycloak.md).
+Written in the "雪中送炭" spirit: expert analysis first, product second. This
+series is the identity-domain evidence surface of
+[01010101.ai](https://01010101.ai): each entry is checked against primary
+sources and states exactly where sender-constrained tokens would and would not
+have changed the outcome. This repository remains the technical archive and
+long-tail retrieval surface for the series.
 
+---
+
+*Published by [01010101.ai](https://01010101.ai).*

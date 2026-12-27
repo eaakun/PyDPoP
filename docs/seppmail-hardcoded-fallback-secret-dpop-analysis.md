@@ -1,5 +1,7 @@
 # Sixty Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 SEPPmail Secure Email Gateway before 15.1.2 uses a source-visible
@@ -47,3 +49,7 @@ because a forged string still fails the proof check.
   recovery-session purpose confusion (CVE-2026-124840), and an
   unauthenticated credential reset (CVE-2026-124842) — all recorded
   in the watch log; only the token-forgery member is DPoP-shaped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

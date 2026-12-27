@@ -1,5 +1,7 @@
 # Fifty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 openIMIS before 2026-10 lets an authenticated user with a single
@@ -55,3 +57,7 @@ exactly what key rotation kills.
 - openIMIS is a health-insurance management system deployed by
   governments and NGOs; the blast radius of a forged administrator
   session is enrollee and claims data, not just the application itself.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

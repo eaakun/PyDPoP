@@ -1,5 +1,7 @@
 # Thirty-Four Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Two hardcoded-secret forgeries, published within about an hour of
@@ -87,3 +89,7 @@ token formats, the same mistake, the same morning — and the clearest
 possible statement of the fix hierarchy: rotate the secret first,
 and then make the token worthless without its key, so the next
 hardcoded secret buys the attacker nothing.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

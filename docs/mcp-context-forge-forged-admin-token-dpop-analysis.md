@@ -1,5 +1,7 @@
 # Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 The ninth theft didn't steal a token at all — it minted one. IBM's ContextForge is an MCP gateway and administrative platform (`mcp-contextforge-gateway` on PyPI, 1.0.0): the layer that sits between your AI agents and every registered MCP tool, server, prompt, and resource, across every team and tenant. Versions before 1.0.2 shipped CVE-2026-53709, published October 13, 2026, CRITICAL: a hardcoded HMAC-SHA256 signing key (`JWT_SECRET_KEY`, defaulting to a literal test string) baked into both `mcpgateway/config.py` and the project's own `.env.example` — the file the docs tell operators to copy as `.env` on first install.
 
 The chain, per GHSA-m8rv-5m6m-32ff: `verify_jwt_token()` accepts HS256 tokens signed with that public key material, with no database lookup, no JWKS, no pinning. And `get_current_user()` contains a platform-admin bootstrap branch: when the token's `sub` matches `PLATFORM_ADMIN_EMAIL` (default `admin@example.com`) and `REQUIRE_USER_IN_DB=false` (also the default), the gateway synthesizes a virtual platform-admin user on the spot — `is_admin=True` hardcoded, no DB row required. Any party who can read the public repository can forge an admin token with a twenty-line Python script. Unauthenticated. Network-reachable. Deterministic.
@@ -24,3 +26,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 - Fix commit: https://github.com/IBM/mcp-context-forge/commit/2af690f894b6e35f5f21190fdab1505f023a5272
 - CVE-2026-110612 (NVD): https://nvd.nist.gov/vuln/detail/CVE-2026-110612
 - VulnCheck advisory (vlife): https://www.vulncheck.com/advisories/vlife-through-2.0.1-authentication-bypass-via-hardcoded-jwt-secret-in-tokenutil
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

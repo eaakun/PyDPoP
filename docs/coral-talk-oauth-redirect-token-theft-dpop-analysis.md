@@ -1,5 +1,7 @@
 # One Hundred Twenty-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Coral Talk before 10.0.2, disclosed 2026-12-18
@@ -60,3 +62,7 @@ stranger.
   complete sign-in; the CVSS vector reflects the
   passive user interaction required.
 - No exploitation is reported in the records checked.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

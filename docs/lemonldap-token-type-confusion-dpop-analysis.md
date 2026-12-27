@@ -1,5 +1,7 @@
 # One Hundred Forty-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 LemonLDAP::NG, the OW2 web-SSO system, shipped
@@ -85,3 +87,7 @@ and XSS items outside this entry's scope.
   link (156978), mandatory second factor plus
   self-registration (135672).
 - Non-Python project: analysis only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

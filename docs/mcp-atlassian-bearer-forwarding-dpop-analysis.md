@@ -1,5 +1,7 @@
 # One Hundred Eleven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 mcp-atlassian, the MCP server bridging AI clients to
@@ -81,3 +83,7 @@ ordinary stock Atlassian uploader.
   code, PKCE/state's job), CVE-2026-152931/152932
   (LOW, certificate-validation and session-binding).
 - No new issue was filed: the fix is shipped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

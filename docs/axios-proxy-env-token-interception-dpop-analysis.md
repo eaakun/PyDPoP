@@ -1,5 +1,7 @@
 # One Hundred Thirty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 axios, GHSA-vwp8-gcp6-rrjw / CVE-2026-144328
@@ -84,3 +86,7 @@ intended is the belt to its suspenders.
   (including `false`) is not affected.
 - No exploitation is reported in the advisory
   checked. Non-Python project: analysis only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

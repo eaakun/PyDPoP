@@ -1,5 +1,7 @@
 # One Hundred Forty-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 IBM ContextForge MCP Gateway, CVE-2026-130570
@@ -69,3 +71,7 @@ here.
   signing; intercept/replay position on the
   gateway-to-upstream path (AC:H).
 - Non-Python project: analysis only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # Eighty-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 MaxKey — a single sign-on and identity management system —
@@ -147,3 +149,7 @@ key.
   piece: the advisory and the CVE are published, and the
   discoverers are credited in the advisory. This analysis
   does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

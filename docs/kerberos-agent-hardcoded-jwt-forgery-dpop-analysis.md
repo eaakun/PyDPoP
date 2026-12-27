@@ -1,5 +1,7 @@
 # Forty-Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **Kerberos Agent**, before 3.14.4 — CVE-2026-135208,
@@ -49,3 +51,7 @@ line of configuration and one rotation; the lesson is the
 one the series has now written fifteen times, and this
 time the codebase said it out loud: change the key, or
 the key is the vulnerability.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

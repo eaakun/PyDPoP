@@ -1,5 +1,7 @@
 # Twenty-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-117564** (CRITICAL, CVSS 3.1 9.8, `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`,
@@ -46,3 +48,7 @@ the binding.
   platform — the CRITICAL score describes the weakness, not the blast
   radius. Its value in this series is as the fourth data point that the
   same error keeps shipping.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

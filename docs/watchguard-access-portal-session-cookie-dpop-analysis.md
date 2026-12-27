@@ -1,5 +1,7 @@
 # Eighty-Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 WatchGuard Fireware OS's Access Portal scoped its
@@ -63,3 +65,7 @@ reader anyway.
   host — and nothing else.
 - No new issue or report was filed against WatchGuard
   for this piece: the CVE is published.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

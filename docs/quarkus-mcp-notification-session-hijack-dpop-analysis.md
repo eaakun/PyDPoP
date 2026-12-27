@@ -1,5 +1,7 @@
 # One Hundred Forty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Quarkus MCP extension, CVE-2026-157950,
@@ -70,3 +72,7 @@ reported in the sources checked.
   pitch. The pattern, not the stack, is the
   point — MCP session binding is where this
   class will recur.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

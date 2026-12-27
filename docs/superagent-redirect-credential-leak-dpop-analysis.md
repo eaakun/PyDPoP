@@ -1,5 +1,7 @@
 # Seventy-Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Superagent — the Node.js HTTP client library (16,643 stars),
@@ -71,3 +73,7 @@ when the code around the token fails.
 - No new issue or report was filed against superagent for
   this piece: issue #1869 is already open and the CVE is
   published. This analysis does not disturb anyone.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

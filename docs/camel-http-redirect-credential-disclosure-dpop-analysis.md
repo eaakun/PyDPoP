@@ -1,5 +1,7 @@
 # Thirteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Apache Camel's October 2026 security batch (38 CVEs, disclosed ~2026-10-19;
@@ -44,3 +46,7 @@ string; the string no longer buys access. Series thesis, again:
   destination. Different component, same "trust the destination" failure.
 - Apache Camel is Java; pydpop is Python. No product plug — "shape of the
   fix" narrative only, consistent with the mcp-remote #377 approach.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # Fifty Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **Wing FTP Server**, before 8.2.8 — CVE-2026-135171,
@@ -68,3 +70,7 @@ credential that proved identity was public by design or
 by arithmetic — and sixteen times the fix has been the
 same: make the token random, bind it to its holder, and
 revoke it when the session ends.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

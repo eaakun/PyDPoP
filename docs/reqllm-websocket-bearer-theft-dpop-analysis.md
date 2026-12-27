@@ -1,5 +1,7 @@
 # Eighteen Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **CVE-2026-107685** (published 2026-10-23; CVSS 4.0
@@ -55,3 +57,7 @@ nature.
   OAuth access token" is quoted.
 - Elixir project; pydpop is Python. No product plug — "shape of the
   fix" narrative only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # Thirty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Two CRITICAL 9.8s, published on the same day, both answering the
@@ -84,3 +86,7 @@ failure side by side on one day — forge the token, or ask for it —
 and the same answer to both: make the token worthless without its
 key, so the next hardcoded secret, and the next unguarded route,
 buy the attacker nothing.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

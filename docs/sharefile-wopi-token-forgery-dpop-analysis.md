@@ -1,5 +1,7 @@
 # One Hundred Eight Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Progress ShareFile Storage Zones Controller — the
@@ -71,3 +73,7 @@ through the most hands.
 - No new issue or report was filed against Progress
   for this piece: the advisory is published and the
   fixed versions are named.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

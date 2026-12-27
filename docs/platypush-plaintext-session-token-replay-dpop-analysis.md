@@ -1,5 +1,7 @@
 # One Hundred Forty-Four Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Platypush, CVE-2026-159153 / GHSA-8722-g7jc-8v8r
@@ -62,3 +64,7 @@ exploitation is reported in the sources checked.
   read `main.db`; a live session token exists.
 - Python project, but session-token storage is the
   issue, not OAuth: analysis only, no library pitch.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

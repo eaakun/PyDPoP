@@ -1,5 +1,7 @@
 # Thirty-Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Apache Shiro, all versions through 3.0.0 —
@@ -74,3 +76,7 @@ is the reminder that the bearer-string problem predates OAuth,
 predates MCP, and predates the series itself — a session ID from
 a URL is still a token, and a token that anyone can present is
 still the identity.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

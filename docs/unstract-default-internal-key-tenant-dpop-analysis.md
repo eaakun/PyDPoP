@@ -1,5 +1,7 @@
 # One Hundred Thirty-Three Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Unstract before 0.207.0, GHSA-m93w-76h8-p2m2
@@ -77,3 +79,7 @@ scope, or admit the endpoint is public.
 - No exploitation is reported in the advisory
   checked; disclosure lag noted — GHSA 2026-12-14,
   NVD 2026-12-21.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

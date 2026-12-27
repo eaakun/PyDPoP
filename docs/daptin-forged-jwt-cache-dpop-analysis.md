@@ -1,5 +1,7 @@
 # One Hundred Thirty-Four Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Daptin through 0.13.84, GHSA-f2q3-963q-6wwp
@@ -73,3 +75,7 @@ writing to shared state.
   (non-loopback bind, no network policy).
 - No exploitation is reported in the advisory
   checked; GHSA 2026-12-20, NVD 2026-12-21.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

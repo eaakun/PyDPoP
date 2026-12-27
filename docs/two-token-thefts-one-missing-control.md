@@ -1,5 +1,7 @@
 # Two Token Thefts in One Week, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 The MCP ecosystem learned the same lesson twice this week.
 
 **Case 1: the MCP SDKs (CVE-2026-104850, HIGH 7.5).** A malicious MCP server could name its own authorization server during OAuth discovery. The SDK never validated the issuer it ended up talking to, so clients handed over refresh tokens, client secrets, authorization codes — even PKCE verifiers. No user interaction required.
@@ -19,3 +21,7 @@ I maintain pydpop ([github.com/eaakun/PyDPoP](https://github.com/eaakun/PyDPoP),
 - CVE-2026-104850 (MCP TypeScript SDK): https://nvd.nist.gov/vuln/detail/CVE-2026-104850
 - CVE-2026-76286 (Splunk MCP Server): https://nvd.nist.gov/vuln/detail/CVE-2026-76286
 - Splunk advisory SVD-2026-1004: https://advisory.splunk.com/advisories/SVD-2026-1004
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

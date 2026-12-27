@@ -1,5 +1,7 @@
 # Forty-Five Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **FlowIntel**, before 4.1.0 — CVE-2026-133652, **HIGH 7.2**
@@ -93,3 +95,7 @@ credential that proved identity was public by design or
 by arithmetic, and thirteen times the fix has been
 "make the token random, bind it to its holder, and
 revoke it when the password changes."
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

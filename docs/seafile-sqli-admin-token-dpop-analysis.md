@@ -1,5 +1,7 @@
 # One Hundred Two Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Seafile's Seafevents component contained a SQL injection
@@ -58,3 +60,7 @@ incident instead of an identity incident.
   the fix.
 - No new issue or report was filed against Seafile for
   this piece: the fix is already merged upstream.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

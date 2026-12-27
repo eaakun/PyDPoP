@@ -1,5 +1,7 @@
 # One Hundred Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Pangolin — the self-hosted tunneling and identity-aware
@@ -60,3 +62,7 @@ and stop trusting a client-supplied host header.
 - No new issue or report was filed against Pangolin
   for this piece: the advisory is published and the
   patch is shipped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

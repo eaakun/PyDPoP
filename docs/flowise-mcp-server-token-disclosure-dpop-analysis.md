@@ -1,5 +1,7 @@
 # Forty-One Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 **Flowise**, 3.1.3 through 3.1.4 —
@@ -63,3 +65,7 @@ the setting: the token that walked out the door this time was
 an MCP server's own bearer token, read out of the public API
 of one of the most popular LLM agent builders — the disclosure
 family has arrived at the protocol's front door.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

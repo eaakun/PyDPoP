@@ -1,5 +1,7 @@
 # Eighty-Seven Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 A malicious webpage could reach into a running copy of
@@ -80,3 +82,7 @@ token portion of the haul is worth anything afterwards.
 - No new issue or report was filed against Autodesk for
   this piece: the advisory is published and the fix is
   shipped.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*

@@ -1,5 +1,7 @@
 # One Hundred Thirty-Nine Token Thefts, One Missing Control
 
+> **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
+
 ## The incident
 
 Posit Workbench, CVE-2026-152292, published
@@ -61,3 +63,7 @@ advisory checked.
   enabled; reachability of the Workbench HTTPS
   port.
 - Non-Python project: analysis only.
+
+---
+
+*Published by [01010101.ai](https://01010101.ai) as part of its identity-domain evidence series. Series index: [token-thefts-series-index.md](token-thefts-series-index.md).*
