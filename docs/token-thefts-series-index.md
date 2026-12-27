@@ -1,4 +1,4 @@
-# One Hundred Fifty-Five Token Thefts, One Missing Control — series index
+# One Hundred Fifty-Eight Token Thefts, One Missing Control — series index
 
 Bearer tokens are strings; strings can be copied. This running series documents real,
 independently-verified token-theft and token-forgery incidents in the OAuth / MCP /
@@ -1309,6 +1309,29 @@ next theft a non-event.
     arbitrary workflows (CVE-2026-159691,
     CVE-2026-159689; fixed in 3.0.0). A powerful
     bearer string, spent on a name.
+
+156. [One Hundred Fifty-Six Token Thefts, One Missing Control](authentik-federated-jwt-username-dpop-analysis.md)
+    — authentik matched federated JWTs to local
+    users by username only, so a federated OIDC
+    source issuing a chosen username minted tokens
+    as that user (CVE-2026-160087, CRITICAL 9.4;
+    fixed in 2026.5.9 and 2026.8.7). Identity
+    binding on a name, not on (iss, sub).
+
+157. [One Hundred Fifty-Seven Token Thefts, One Missing Control](bravura-token-revocation-host-header-dpop-analysis.md)
+    — Bravura Security Fabric built its
+    token-revocation URL from the Host header and
+    sent the access token to an attacker-chosen
+    host, while signed-out sessions kept answering
+    as bearer tokens (CVE-2026-145749,
+    CVE-2026-145748). Revocation as misdelivery.
+
+158. [One Hundred Fifty-Eight Token Thefts, One Missing Control](opensign-otp-forge-session-token-dpop-analysis.md)
+    — OpenSign let unauthenticated callers write
+    their own email login codes into the OTP store
+    and redeem them for any account's session token
+    (CVE-2026-160093, CRITICAL 9.3). The proof of
+    ownership, planted by the attacker.
 
 Written in the "雪中送炭" spirit: expert analysis first, the library second. If this
 month sent you rotating secrets, the control that makes the next theft a non-event is
