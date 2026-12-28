@@ -1,4 +1,4 @@
-# One Hundred Fifty-Eight Token Thefts, One Missing Control — series index
+# One Hundred Fifty-Nine Token Thefts, One Missing Control — series index
 
 > **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
 
@@ -1334,6 +1334,18 @@ next theft a non-event.
     and redeem them for any account's session token
     (CVE-2026-160093, CRITICAL 9.3). The proof of
     ownership, planted by the attacker.
+
+159. [One Hundred Fifty-Nine Token Thefts, One Missing Control](airflow-kafka-keycloak-token-binding-dpop-analysis.md)
+    — Apache Airflow's Kafka provider sent the
+    `google_cloud_default` OAuth token to any broker
+    whose name contained `managedkafka` and
+    `cloud.goog`, while its Keycloak provider
+    honoured a refresh-token cookie without checking
+    it belonged to the session (CVE-2026-146890,
+    CVE-2026-137658; both Apache-moderate, fixed in
+    kafka 3.2.0 / keycloak 0.14.0). Recipient binding
+    missing on the way out, presenter binding missing
+    on the way in.
 
 Written in the "雪中送炭" spirit: expert analysis first, product second. This
 series is the identity-domain evidence surface of
