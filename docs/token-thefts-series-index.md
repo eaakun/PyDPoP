@@ -1,4 +1,4 @@
-# One Hundred Fifty-Nine Token Thefts, One Missing Control — series index
+# One Hundred Sixty-Four Token Thefts, One Missing Control — series index
 
 > **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
 
@@ -1346,6 +1346,50 @@ next theft a non-event.
     kafka 3.2.0 / keycloak 0.14.0). Recipient binding
     missing on the way out, presenter binding missing
     on the way in.
+
+
+160. [One Hundred Sixty Token Thefts, One Missing Control](arangodb-jwt-alg-confusion-dpop-analysis.md)
+    — ArangoDB's ES256 JWT folder mode trusted the
+    token's `alg` header and used the EC public-key
+    PEM as an HS256 HMAC secret, so anyone could
+    forge a superuser token (CVE-2026-161269,
+    CRITICAL 9.8; fixed in 3.12.11). The public key
+    was the signing key.
+
+161. [One Hundred Sixty-One Token Thefts, One Missing Control](xwiki-oidc-unsigned-id-token-dpop-analysis.md)
+    — XWiki's OIDC authenticator accepted ID tokens
+    without verifying the signature, so an
+    unauthenticated attacker could log in as any
+    user, including administrators
+    (CVE-2026-160938, CRITICAL 9.3; patched in
+    2.26.0, 2.25.3 only partial). The identity was
+    whatever the string said.
+
+162. [One Hundred Sixty-Two Token Thefts, One Missing Control](geode-github-token-audience-dpop-analysis.md)
+    — Geode Server exchanged any GitHub token for a
+    Geode account: a no-scope token issued to an
+    attacker's OAuth app, or a repository-scoped
+    installation/`GITHUB_TOKEN` treated as the
+    owner's identity (CVE-2026-160690,
+    CVE-2026-160691; CRITICAL, fixed in 0.61.2).
+    Audience and purpose, unchecked.
+
+163. [One Hundred Sixty-Three Token Thefts, One Missing Control](inventree-api-token-oracle-dpop-analysis.md)
+    — InvenTree's generic metadata endpoint ran
+    caller-chosen field lookups before
+    authorization, an oracle that exposed other
+    users' raw API tokens for replay
+    (CVE-2026-161174, HIGH 8.6; fixed in 1.5.3 and
+    1.6.0). The recovered string was the identity.
+
+164. [One Hundred Sixty-Four Token Thefts, One Missing Control](pgwire-oidc-audience-claims-dpop-analysis.md)
+    — pgwire's OIDC validator accepted tokens
+    issued for other clients of the same issuer and
+    matched database users on mutable
+    `preferred_username`/unverified email instead
+    of `sub` (CVE-2026-160835, CVE-2026-160836;
+    HIGH). Replay on one path, name-wearing on the
+    other.
 
 Written in the "雪中送炭" spirit: expert analysis first, product second. This
 series is the identity-domain evidence surface of
