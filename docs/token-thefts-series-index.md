@@ -1,4 +1,4 @@
-# One Hundred Sixty-Four Token Thefts, One Missing Control — series index
+# One Hundred Sixty-Seven Token Thefts, One Missing Control — series index
 
 > **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
 
@@ -1390,6 +1390,30 @@ next theft a non-event.
     of `sub` (CVE-2026-160835, CVE-2026-160836;
     HIGH). Replay on one path, name-wearing on the
     other.
+
+165. [One Hundred Sixty-Five Token Thefts, One Missing Control](xwiki-oidc-token-user-binding-dpop-analysis.md)
+    — XWiki's OIDC extension did not bind an access
+    token to the user it was created for; any
+    account that could create a token could
+    authenticate as superadmin (CVE-2026-161494,
+    HIGH 7.7; patched in 2.26.0). Genuine string,
+    wrong principal — a second failure beside #161.
+
+166. [One Hundred Sixty-Six Token Thefts, One Missing Control](tunarr-media-source-token-rebinding-dpop-analysis.md)
+    — Tunarr let an unauthenticated caller rebind a
+    Plex/Jellyfin/Emby source URI while keeping the
+    stored access token, delivering it to the
+    attacker's server (CVE-2026-161355, CRITICAL
+    9.2; fixed in 2026.12.1). The credential stayed
+    put, the destination moved.
+
+167. [One Hundred Sixty-Seven Token Thefts, One Missing Control](2fauth-pat-refresh-purpose-confusion-dpop-analysis.md)
+    — 2FAuth's refresh route exchanged a refused
+    personal access token for an unchecked session
+    cookie, bypassing SSO-only lockout into the
+    owner's 2FA secrets (CVE-2026-161360, HIGH 8.6;
+    fixed in 9.0.2). Purpose, unenforced at the
+    exchange door.
 
 Written in the "雪中送炭" spirit: expert analysis first, product second. This
 series is the identity-domain evidence surface of
