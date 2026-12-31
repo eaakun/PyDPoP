@@ -1,4 +1,4 @@
-# One Hundred Sixty-Seven Token Thefts, One Missing Control — series index
+# One Hundred Seventy-One Token Thefts, One Missing Control — series index
 
 > **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
 
@@ -1414,6 +1414,38 @@ next theft a non-event.
     owner's 2FA secrets (CVE-2026-161360, HIGH 8.6;
     fixed in 9.0.2). Purpose, unenforced at the
     exchange door.
+
+168. [One Hundred Sixty-Eight Token Thefts, One Missing Control](cloudpods-mcp-agent-gateway-key-misdelivery-dpop-analysis.md)
+    — Cloudpods' MCP agent feature never verified
+    gateway-key ownership, so a project user could
+    bind another tenant's AI gateway key and have
+    the platform send it in plaintext to their own
+    server (CVE-2026-162302, MEDIUM 6.0). Referenced
+    by ID, resolved by privilege, delivered to
+    whoever asks.
+
+169. [One Hundred Sixty-Nine Token Thefts, One Missing Control](mission-control-agent-key-gateway-token-dpop-analysis.md)
+    — Mission Control mapped operator-scoped agent
+    keys to the global operator role, letting a
+    scoped key read out the real gateway bearer
+    token (CVE-2026-162428, HIGH 8.5; fixed in
+    3.0.0). A scoped key that can fetch the
+    unscoped credential is not scoped.
+
+170. [One Hundred Seventy Token Thefts, One Missing Control](glinet-glkvm-session-cookie-theft-dpop-analysis.md)
+    — GL.iNet glkvm-cloud's session cookie lacked
+    HttpOnly, so script through its own device-web
+    proxy could harvest an administrator's session
+    ID for replay (CVE-2026-162443, HIGH 8.6; fixed
+    in 3.3.0). The proxy made every device page a
+    credential harvester.
+
+171. [One Hundred Seventy-One Token Thefts, One Missing Control](mouse-mcp-cleartext-access-token-dpop-analysis.md)
+    — mouse-mcp sent a two-hour access token and
+    live microphone audio over an unencrypted
+    WebSocket (CVE-2026-162661, HIGH 8.3; fixed in
+    v0.1.2). Cleartext transport, generous capture
+    window.
 
 Written in the "雪中送炭" spirit: expert analysis first, product second. This
 series is the identity-domain evidence surface of
