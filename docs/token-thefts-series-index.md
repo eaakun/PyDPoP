@@ -1,4 +1,4 @@
-# One Hundred Seventy-One Token Thefts, One Missing Control — series index
+# One Hundred Seventy-Three Token Thefts, One Missing Control — series index
 
 > **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
 
@@ -1446,6 +1446,27 @@ next theft a non-event.
     WebSocket (CVE-2026-162661, HIGH 8.3; fixed in
     v0.1.2). Cleartext transport, generous capture
     window.
+
+172. [One Hundred Seventy-Two Token Thefts, One Missing Control](weaviate-google-credential-misdelivery-dpop-analysis.md)
+    — Weaviate never validated the Google modules'
+    `apiEndpoint`, so a schema-write or query-only
+    user could have the server send the operator's
+    Google API key or cloud-platform-scoped OAuth2
+    access token to an attacker host
+    (CVE-2026-162908, HIGH 8.5; fixed in 1.39.3).
+    The destination field was the vulnerability.
+
+173. [One Hundred Seventy-Three Token Thefts, One Missing Control](mcp-registry-namespace-pat-binding-dpop-analysis.md)
+    — The official MCP Registry bound namespaces
+    to reusable GitHub login names instead of
+    numeric account IDs (CVE-2026-163682, MEDIUM
+    6.1; fixed in 1.8.44 plus operator backfill),
+    and mcp-publisher forwarded a supplied GitHub
+    PAT to custom registries and across redirects,
+    where it could be replayed elsewhere
+    (GHSA-wf9q-5m7r-8266, medium; fixed in
+    1.8.58). Bound to a string, bound to no
+    audience.
 
 Written in the "雪中送炭" spirit: expert analysis first, product second. This
 series is the identity-domain evidence surface of
