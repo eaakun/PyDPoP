@@ -1,4 +1,4 @@
-# One Hundred Seventy-Three Token Thefts, One Missing Control — series index
+# One Hundred Seventy-Eight Token Thefts, One Missing Control — series index
 
 > **[01010101.ai](https://01010101.ai)** · Identity-domain evidence series — real token-theft incidents, verified against primary sources.
 
@@ -1467,6 +1467,55 @@ next theft a non-event.
     (GHSA-wf9q-5m7r-8266, medium; fixed in
     1.8.58). Bound to a string, bound to no
     audience.
+
+174. [One Hundred Seventy-Four Token Thefts, One Missing Control](ansible-galaxy-oauth-token-exposure-dpop-analysis.md)
+    — Ansible Galaxy's import worker executed
+    uploaded collection code (CVE-2026-146619),
+    and the import logs exposed 62 users' GitHub
+    OAuth tokens and 31 Galaxy API tokens, 12 of
+    them administrators', for 19 days. Stored
+    bearer strings, published by the registry's
+    own log page; every token had to be
+    invalidated because none was bound to a
+    presenter.
+
+175. [One Hundred Seventy-Five Token Thefts, One Missing Control](projectdiscovery-ci-pat-replay-dpop-analysis.md)
+    — A crafted filename in a
+    `pull_request_target` workflow leaked
+    ProjectDiscovery's classic `pdteamx` PAT into
+    a public CI log; replayed within minutes, it
+    pushed probe templates that the pipeline
+    auto-signed into release v10.5.6, and the
+    signing key itself was printed to a log.
+    ProjectDiscovery attributes it to its own
+    red-team agents; the exposure was public
+    either way.
+
+176. [One Hundred Seventy-Six Token Thefts, One Missing Control](foxit-entra-client-secret-replay-dpop-analysis.md)
+    — A cross-tenant flaw in Foxit Admin Console
+    exposed customers' Entra ID client secrets;
+    after the hotfix, one IP signed in with them
+    across 100 tenants, 591 sign-ins in 16
+    minutes. The hotfix closed the hole and
+    revoked nothing: a pasteable secret redeems
+    anywhere until each customer deletes it.
+
+177. [One Hundred Seventy-Seven Token Thefts, One Missing Control](php-http-cookie-domain-misdelivery-dpop-analysis.md)
+    — php-http/message matched cookie domains
+    with a word boundary where RFC 6265 requires
+    a dot, so `example.com` cookies also went to
+    `attacker-example.com` (CVE-2026-163755, HIGH
+    8.2). One character class between a session
+    cookie and the wrong host.
+
+178. [One Hundred Seventy-Eight Token Thefts, One Missing Control](needle-credential-reuse-misdelivery-dpop-analysis.md)
+    — Needle wrote URL credentials into the
+    caller's reusable options object, so a later
+    request to another host carried the earlier
+    host's Basic credentials, and its digest mode
+    answered Basic challenges with the raw
+    password (CVE-2026-163746, HIGH 8.2). The
+    recipient binding lived nowhere durable.
 
 Written in the "雪中送炭" spirit: expert analysis first, product second. This
 series is the identity-domain evidence surface of
